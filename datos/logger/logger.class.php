@@ -37,7 +37,7 @@ class logger {
      * asigna las variables de instancia
      * @param string $modulo determina para que modulo o apliclaci�n se registraran entradas
      */
-    function logger($modulo='core')
+    function __construct($modulo='core')
     {
         $this->_modulo = $modulo;
     }

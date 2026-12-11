@@ -36,7 +36,7 @@ require_once("datos/reporte/reportWriter.class.php");
 * @version      0.7
 */
 
-define(cRowHeight,7);
+define('cRowHeight',7);
 
 class PDFReportWriter extends reportWriter
 {

@@ -6,11 +6,11 @@ class Not extends Restriccion {
     
     private $_restriccion;
     
-    function Not($restriccion) {
+    function __construct($restriccion) {
         $this->_restriccion = $restriccion; 
     }
     
-    function toSqlString()
+    function toSqlString($clase=null,$paramName=null)
     {
     	$slqANegar = "";
         

@@ -12,7 +12,7 @@ class mysqlQueryBuilder{
 	var $limitStart;
 	var $limitCount;
     
-    function mysqlQueryBuilder()
+    function __construct()
     {
         //pongo select como acción por defecto
         $this->_action = "SELECT";

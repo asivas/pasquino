@@ -3,7 +3,7 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class Restricciones {
 
-    function Restricciones() {
+    function __construct() {
     }
     
     public static function allEq($nombresValoresPropiedades)

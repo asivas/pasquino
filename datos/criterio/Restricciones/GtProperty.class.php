@@ -3,11 +3,11 @@ require_once 'Gt.class.php';
 
 class GtProperty extends Gt{
 
-    function GtProperty($nombrePropiedad1,$nombrePropiedad2) {
+    function __construct($nombrePropiedad1,$nombrePropiedad2) {
         parent::__construct($nombrePropiedad1,$nombrePropiedad2);
     }
     
-    function toSqlString($clase=null)
+    function toSqlString($clase=null,$paramName=null)
     {
         $columna = $this->buscarNombreColumna($clase,$this->propiedad);
         $columna2 = $this->buscarNombreColumna($clase,$this->valor);

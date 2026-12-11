@@ -14,7 +14,7 @@ abstract class Mdb2IdAuth extends Auth{
 
     static private $userId;
     
-    function Mdb2IdAuth($loginFunction = "", $showLogin = false, $options=null) {
+    function __construct($loginFunction = "", $showLogin = false, $options=null) {
         
         if(empty($this->userTable))
             $this->userTable = "usuarios";
@@ -45,6 +45,9 @@ abstract class Mdb2IdAuth extends Auth{
         		$params[$clave] = $valor;
         	}
         }
+        // PEAR Auth 1.6.x usa constructor estilo PHP4 (Auth::Auth); un fork para PHP 8 puede tener __construct
+        if (method_exists('Auth', '__construct'))
+            return parent::__construct("MDB2", $params, $loginFunction,$showLogin);
         return parent::Auth("MDB2", $params, $loginFunction,$showLogin); 
     }
     

@@ -3,7 +3,7 @@ require_once('Ne.class.php');
 
 class IsNotEmpty extends Ne {
 
-    function IsNotEmpty($nombrePropiedad) {
+    function __construct($nombrePropiedad) {
         parent::__construct($nombrePropiedad,null);
     }
     
