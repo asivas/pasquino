@@ -1,0 +1,8 @@
+.git
+.idea
+.settings
+.externalToolBuilders
+.buildpath
+.project
+Dockerfile
+docker/README.md
