@@ -231,7 +231,7 @@ abstract class BaseAdminMod extends BaseMod {
 	/* (non-PHPdoc)
 	 * @see BaseMod::lista()
 	 */
-	protected function lista($req){
+	protected function lista($req=null){
 		$filtro = $this->getFiltro($req);
 		$limitCount = $this->getPaginationLimitCount($req);
 		$aObjs = $this->getListElements($filtro, $req, $limitCount);
@@ -283,7 +283,7 @@ abstract class BaseAdminMod extends BaseMod {
 	/* (non-PHPdoc)
 	 * @see BaseMod::form()
 	 */
-	protected function form($req){
+	protected function form($req=null){
 		$id = $this->getItemId($req);
 		if($this->validateId($req))
 		{

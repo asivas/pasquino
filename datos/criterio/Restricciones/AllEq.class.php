@@ -5,13 +5,13 @@ class AllEq extends Restriccion {
     
     private $_nombresValores;
     
-    function allEq($nombresValoresPropiedades) {
+    function __construct($nombresValoresPropiedades) {
        $this->_nombresValores = $nombresValoresPropiedades;
        $this->operador = "=";
        $this->operadorH = " es igual a";
     }
     
-    function toSqlString($clase=null)
+    function toSqlString($clase=null,$paramName=null)
     {
     	$sql = "";
         foreach($this->_nombresValores as $nombre => $valor)

@@ -47,7 +47,7 @@
 		* 			On Failure return false	 
 		*/
 		 
-		function ExcelWriter($file="",$workSheet="econtrol")
+		function __construct($file="",$workSheet="econtrol")
 		{
 		    $this->fp=null;
 		    $this->state ="CLOSED"; 

@@ -3,7 +3,7 @@ require_once dirname(__FILE__)."/mdb2IdAuth.class.php";
 
 class EcontrolAuth extends Mdb2IdAuth{
     
-    function EcontrolAuth($loginFunction = "",$showLogin = false) {
+    function __construct($loginFunction = "",$showLogin = false) {
         
         $this->id_label       = "id";
         $this->username_label = "DNI";

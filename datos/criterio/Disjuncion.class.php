@@ -3,7 +3,7 @@ require_once('datos/criterio/Criterio.class.php');
 
 class Disjuncion extends Criterio {
 
-    function Disjuncion($expresion1=null,$expresion2=null) 
+    function __construct($expresion1=null,$expresion2=null) 
     {
         parent::__construct();
         $this->_operador = "OR";

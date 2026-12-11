@@ -3,7 +3,7 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class In extends Restriccion {
 
-    function In($nombrePropiedad,$valores) {
+    function __construct($nombrePropiedad,$valores) {
         parent::__construct($nombrePropiedad,$valores);
     }
     
@@ -25,7 +25,7 @@ class In extends Restriccion {
         return $listaIn;
     }
     
-    function toSqlString($clase=null)
+    function toSqlString($clase=null,$paramName=null)
     {
     	$listaIn = $this->_getListaIn();
         $columna = $this->buscarNombreColumna($clase,$this->propiedad);

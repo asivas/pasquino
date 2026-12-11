@@ -8,7 +8,7 @@ class Configuracion {
     static private $configXml;
     static private $mappingsXml;
 
-    function Configuracion() {
+    function __construct() {
 
     }
 

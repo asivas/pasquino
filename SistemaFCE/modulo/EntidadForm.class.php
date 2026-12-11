@@ -10,7 +10,7 @@ class EntidadForm extends BaseForm {
 
 	}
 	
-	protected function getDefaultsArray(Entidad $entidad) {
+	protected function getDefaultsArray($entidad) {
 		$defs = parent::getDefaultsArray($entidad);
 		$defs['id'] = $entidad->getId();
 		return $defs;

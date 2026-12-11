@@ -36,9 +36,9 @@ class textfileLogger extends logger {
      * asigna las variables de instancia segun el valor del parametro $mode
      * @param string $fileName el nombre del archivo donde se guarda el registro
      */
-    function textfileLogger($fileName,$modulo=NULL)
+    function __construct($fileName,$modulo=NULL)
     {
-        parent::logger($modulo);
+        parent::__construct($modulo);
         $this->_filename = $fileName;
     }
     

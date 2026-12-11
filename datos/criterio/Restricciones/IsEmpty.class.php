@@ -3,7 +3,7 @@ require_once('Eq.class.php');
 
 class IsEmpty extends Eq {
 
-    function IsEmpty($nombrePropiedad) {
+    function __construct($nombrePropiedad) {
         parent::__construct($nombrePropiedad,null);
     }
     

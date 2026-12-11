@@ -168,7 +168,7 @@ class RESTMod {
 				$key = str_replace("sort", '', $key);
 				$key = trim($key,"()");
 				//print $key;
-				if($key{0}=='-')
+				if($key[0]=='-')
 					$sentido = "DESC";
 				else
 					$sentido = "ASC";

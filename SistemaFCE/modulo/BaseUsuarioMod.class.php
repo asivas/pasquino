@@ -15,7 +15,7 @@ class BaseUsuarioMod extends BaseMod{
         
     }
     
-    function lista()
+    function lista($req=null)
     {
         $usuarios = $this->_daoU->findBy();
         

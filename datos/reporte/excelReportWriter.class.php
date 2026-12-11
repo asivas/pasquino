@@ -41,7 +41,7 @@ class excelReportWriter extends reportWriter
      * Crea un nuevo objeto excelReportWriter y seteando las variables e inicializando
      * el excelWriter
      */
-    function excelReportWriter($excelFilePath,$excelFileName)
+    function __construct($excelFilePath,$excelFileName)
     {
         $this->excelFilePath = $excelFilePath;
         chmod($this->ecxelFilePath,0777);
@@ -166,7 +166,7 @@ class excelReportWriter extends reportWriter
 	 * @param string $link la URL a donde apunta si el header es un link 
 	 * @param integer $colspan la cantidad de columnas que ocupa el header
 	 */	
-	function writeHeader($value,$link = NULL,$colspan=NULL)
+	function writeHeader($value,$link = NULL,$colspan=NULL,$rowspan=NULL)
 	{
 	    $this->excelWriter->writeBoldCell($value,$link,NULL,$colspan);
 	}

@@ -2,7 +2,7 @@
 
 class DebugFacade {
 
-    function DebugFacade() {
+    function __construct() {
     }
     
     static function inicio()

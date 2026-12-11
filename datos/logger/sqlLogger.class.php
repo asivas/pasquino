@@ -40,9 +40,9 @@ class sqlLogger extends logger {
      * @param string $mode puede ser 'db' o 'file' determina que tipo de log se utilizará
      * @param mixed $db es la referencia al objeto adodb
      */
-    function sqlLogger($db,$table=NULL,$modulo=NULL)
+    function __construct($db,$table=NULL,$modulo=NULL)
     {
-        parent::logger($modulo);
+        parent::__construct($modulo);
         
         $this->_db = $db;
         if(isset($table))

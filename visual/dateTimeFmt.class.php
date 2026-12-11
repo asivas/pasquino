@@ -20,7 +20,7 @@
 */
 class dateTimeFmt {
 
-    function dateTimeFmt() {
+    function __construct() {
     }
     
     static function segundosAStrTiempo($segundos)

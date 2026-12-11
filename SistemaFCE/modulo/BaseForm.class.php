@@ -84,7 +84,7 @@ class BaseForm extends HTML_QuickForm {
      *
      * @param mixed $objOArr puede ser un objeto de elemento conocido en getDefaultsArray o un arreglo
      */
-    function setDefaults($objOArr) {
+    function setDefaults($objOArr = null, $filter = null) {
     	$defaultValues = array();
 		if(is_array($objOArr)){
 			$defaultValues = $objOArr;
@@ -92,7 +92,7 @@ class BaseForm extends HTML_QuickForm {
 		else{
 			$defaultValues = $this->getDefaultsArray($objOArr);
 		}
-		parent::setDefaults($defaultValues);
+		parent::setDefaults($defaultValues, $filter);
     }
 
     /**
