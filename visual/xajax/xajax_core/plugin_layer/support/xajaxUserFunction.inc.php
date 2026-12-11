@@ -103,7 +103,9 @@ class xajaxUserFunction
 				
 			$xajax->register(XAJAX_FUNCTION, $myUserFunction);				
 	*/
-	function xajaxUserFunction($uf, $sInclude=NULL, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxUserFunction(...$args) { return self::__construct(...$args); }
+	function __construct($uf, $sInclude=NULL, $aConfiguration=array())
 	{
 		$this->sAlias = '';
 		$this->uf =& $uf;

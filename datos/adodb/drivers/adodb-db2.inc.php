@@ -61,7 +61,9 @@ class ADODB_db2 extends ADOConnection {
         return ADOConnection::GetOne('VALUES IDENTITY_VAL_LOCAL()');
     }
 
-	function ADODB_db2()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_db2(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->_haserrorfunctions = ADODB_PHPVER >= 0x4050;
 	}
@@ -726,7 +728,9 @@ class ADORecordSet_db2 extends ADORecordSet {
 	var $dataProvider = "db2";
 	var $useFetchArray;
 
-	function ADORecordSet_db2($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_db2(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

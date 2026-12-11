@@ -170,7 +170,9 @@ class xajax
 			for calls back to the server.  If empty, xajax fills in the current
 			URI that initiated this request.
 	*/
-	function xajax($sRequestURI=null, $sLanguage=null)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajax(...$args) { return self::__construct(...$args); }
+	function __construct($sRequestURI=null, $sLanguage=null)
 	{
 		$this->bErrorHandler = false;
 		$this->aProcessingEvents = array();

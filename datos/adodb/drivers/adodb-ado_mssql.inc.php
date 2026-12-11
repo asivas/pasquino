@@ -39,7 +39,9 @@ class  ADODB_ado_mssql extends ADODB_ado {
 
 	//var $_inTransaction = 1; // always open recordsets, so no transaction problems.
 
-	function ADODB_ado_mssql()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_ado_mssql(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	        $this->ADODB_ado();
 	}
@@ -146,7 +148,9 @@ class  ADODB_ado_mssql extends ADODB_ado {
 
 	var $databaseType = 'ado_mssql';
 
-	function ADORecordSet_ado_mssql($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_ado_mssql(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 	        return $this->ADORecordSet_ado($id,$mode);
 	}

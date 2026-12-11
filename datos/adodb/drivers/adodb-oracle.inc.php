@@ -27,7 +27,9 @@ class ADODB_oracle extends ADOConnection {
 	var $sysTimeStamp = 'SYSDATE';
 	var $connectSID = true;
 
-	function ADODB_oracle()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_oracle(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -219,7 +221,9 @@ class ADORecordset_oracle extends ADORecordSet {
 	var $databaseType = "oracle";
 	var $bind = false;
 
-	function ADORecordset_oracle($queryID,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_oracle(...$args) { return self::__construct(...$args); }
+	function __construct($queryID,$mode=false)
 	{
 
 		if ($mode === false) {

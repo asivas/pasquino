@@ -64,7 +64,9 @@ class xajaxCallableObjectPlugin extends xajaxRequestPlugin
 	/*
 		Function: xajaxCallableObjectPlugin
 	*/
-	function xajaxCallableObjectPlugin()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxCallableObjectPlugin(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aCallableObjects = array();
 
@@ -121,7 +123,7 @@ class xajaxCallableObjectPlugin extends xajaxRequestPlugin
 //EndSkipDebug
 
 				if (false === is_a($xco, 'xajaxCallableObject'))
-					$xco =& new xajaxCallableObject($xco);
+					$xco = new xajaxCallableObject($xco);
 
 				if (2 < count($aArgs))
 					if (is_array($aArgs[2]))

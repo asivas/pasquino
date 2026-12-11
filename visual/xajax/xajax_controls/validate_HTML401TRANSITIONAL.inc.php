@@ -833,7 +833,9 @@ class clsValidator
 	var $aAttributes;
 	var $aRequiredAttributes;
 	
-	function clsValidator()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsValidator(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		global $aTags;
 		global $aAttributes;

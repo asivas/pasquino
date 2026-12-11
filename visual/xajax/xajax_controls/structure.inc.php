@@ -28,7 +28,9 @@
 
 class clsDiv extends xajaxControlContainer
 {
-	function clsDiv($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDiv(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('div', $aConfiguration);
 
@@ -38,7 +40,9 @@ class clsDiv extends xajaxControlContainer
 
 class clsSpan extends xajaxControlContainer
 {
-	function clsSpan($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSpan(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('span', $aConfiguration);
 

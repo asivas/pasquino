@@ -52,7 +52,9 @@ class clsGoogleMap extends xajaxResponsePlugin
 		
 		Constructs and initializes an instance of the table updater class.
 	*/
-	function clsGoogleMap()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsGoogleMap(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->sJavascriptURI = '';
 		$this->bInlineScript = true;

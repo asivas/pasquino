@@ -71,7 +71,9 @@ class HtmlParser {
      * Constructs an HtmlParser instance with
      * the HTML text given.
      */
-    function HtmlParser ($aHtmlText) {
+    /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+    function HtmlParser(...$args) { return self::__construct(...$args); }
+    function __construct ($aHtmlText) {
         $this->iHtmlText = $aHtmlText;
         $this->iHtmlTextLength = strlen($aHtmlText);
         $this->iNodeAttributes = array();
@@ -222,7 +224,7 @@ class HtmlParser {
             $this->iCurrentChar = -1;
         }
         else {
-            $this->iCurrentChar = $this->iHtmlText{$index};
+            $this->iCurrentChar = $this->iHtmlText[$index];
         }
     }
 
@@ -362,4 +364,4 @@ function HtmlParser_ForURL ($url) {
     return new HtmlParser ($content);
 }
 
-php?>
+?>

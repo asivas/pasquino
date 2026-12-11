@@ -126,7 +126,9 @@ class ADODB_mssqlnative extends ADOConnection {
 	var $sequences = false;
 	var $mssql_version = '';
 
-	function ADODB_mssqlnative()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_mssqlnative(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
         if ($this->debug) {
             error_log("<pre>");
@@ -837,7 +839,9 @@ class ADORecordset_mssqlnative extends ADORecordSet {
 	var $fieldOffset = 0;
 	// _mths works only in non-localised system
 
-	function ADORecordset_mssqlnative($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_mssqlnative(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;
@@ -1086,7 +1090,9 @@ class ADORecordset_mssqlnative extends ADORecordSet {
 
 
 class ADORecordSet_array_mssqlnative extends ADORecordSet_array {
-	function ADORecordSet_array_mssqlnative($id=-1,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_array_mssqlnative(...$args) { return self::__construct(...$args); }
+	function __construct($id=-1,$mode=false)
 	{
 		$this->ADORecordSet_array($id,$mode);
 	}

@@ -23,7 +23,9 @@ if (! defined("_ADODB_PROXY_LAYER")) {
 	class ADORecordset_proxy extends ADORecordset_csv {
 	var $databaseType = "proxy";
 
-		function ADORecordset_proxy($id,$mode=false)
+		/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+		function ADORecordset_proxy(...$args) { return self::__construct(...$args); }
+		function __construct($id,$mode=false)
 		{
 			$this->ADORecordset($id,$mode);
 		}

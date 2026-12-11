@@ -26,7 +26,9 @@ class legacyXajaxResponse extends xajaxResponse {
 }
 
 class legacyXajax extends xajax {
-	function legacyXajax($sRequestURI='', $sWrapperPrefix='xajax_', $sEncoding=XAJAX_DEFAULT_CHAR_ENCODING, $bDebug=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function legacyXajax(...$args) { return self::__construct(...$args); }
+	function __construct($sRequestURI='', $sWrapperPrefix='xajax_', $sEncoding=XAJAX_DEFAULT_CHAR_ENCODING, $bDebug=false)
 	{
 		parent::xajax();
 		$this->configure('requestURI', $sRequestURI);
@@ -36,7 +38,7 @@ class legacyXajax extends xajax {
 	}
 	function registerExternalFunction($mFunction, $sInclude)
 	{
-		$xuf =& new xajaxUserFunction($mFunction, $sInclude);
+		$xuf = new xajaxUserFunction($mFunction, $sInclude);
 		$this->register(XAJAX_FUNCTION, $xuf);
 	}
 	function registerCatchAllFunction($mFunction)

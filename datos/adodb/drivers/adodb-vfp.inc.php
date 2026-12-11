@@ -34,7 +34,9 @@ class ADODB_vfp extends ADODB_odbc {
 	var $hasTransactions = false;
 	var $curmode = false ; // See sqlext.h, SQL_CUR_DEFAULT == SQL_CUR_USE_DRIVER == 2L
 
-	function ADODB_vfp()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_vfp(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_odbc();
 	}
@@ -72,7 +74,9 @@ class  ADORecordSet_vfp extends ADORecordSet_odbc {
 	var $databaseType = "vfp";
 
 
-	function ADORecordSet_vfp($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_vfp(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);
 	}
