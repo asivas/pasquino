@@ -65,7 +65,9 @@ class perf_mssqlnative extends adodb_perf{
 	);
 
 
-	function perf_mssqlnative(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_mssqlnative(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		if ($conn->dataProvider == 'odbc') {
 			$this->sql1 = 'sql1';

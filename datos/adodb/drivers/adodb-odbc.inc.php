@@ -39,7 +39,9 @@ class ADODB_odbc extends ADOConnection {
 	var $_lastAffectedRows = 0;
 	var $uCaseTables = true; // for meta* functions, uppercase table names
 
-	function ADODB_odbc()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_odbc(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->_haserrorfunctions = ADODB_PHPVER >= 0x4050;
 		$this->_has_stupid_odbc_fetch_api_change = ADODB_PHPVER >= 0x4200;
@@ -606,7 +608,9 @@ class ADORecordSet_odbc extends ADORecordSet {
 	var $useFetchArray;
 	var $_has_stupid_odbc_fetch_api_change;
 
-	function ADORecordSet_odbc($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_odbc(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

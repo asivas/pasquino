@@ -37,7 +37,9 @@
 
 class clsObject extends xajaxControlContainer
 {
-	function clsObject($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsObject(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('object', $aConfiguration);
 
@@ -48,7 +50,9 @@ class clsObject extends xajaxControlContainer
 
 class clsParam extends xajaxControl
 {
-	function clsParam($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsParam(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('param', $aConfiguration);
 
@@ -58,7 +62,9 @@ class clsParam extends xajaxControl
 
 class clsAnchor extends xajaxControlContainer
 {
-	function clsAnchor($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsAnchor(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		if (false == isset($aConfiguration['attributes']))
 			$aConfiguration['attributes'] = array();
@@ -79,7 +85,9 @@ class clsAnchor extends xajaxControlContainer
 
 class clsImg extends xajaxControl
 {
-	function clsImg($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsImg(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('img', $aConfiguration);
 
@@ -89,7 +97,9 @@ class clsImg extends xajaxControl
 
 class clsButton extends xajaxControlContainer
 {
-	function clsButton($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsButton(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('button', $aConfiguration);
 
@@ -99,7 +109,9 @@ class clsButton extends xajaxControlContainer
 
 class clsArea extends xajaxControl
 {
-	function clsArea($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsArea(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('area', $aConfiguration);
 
@@ -109,7 +121,9 @@ class clsArea extends xajaxControl
 
 class clsMap extends xajaxControlContainer
 {
-	function clsMap($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsMap(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('map', $aConfiguration);
 

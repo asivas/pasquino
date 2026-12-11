@@ -31,7 +31,9 @@ class ADODB_odbtp_unicode extends ADODB_odbtp {
 	var $databaseType = 'odbtp';
 	var $_useUnicodeSQL = true;
 
-	function ADODB_odbtp_unicode()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_odbtp_unicode(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_odbtp();
 	}

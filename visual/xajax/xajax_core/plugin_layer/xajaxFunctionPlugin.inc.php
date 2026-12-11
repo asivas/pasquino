@@ -81,7 +81,9 @@ class xajaxFunctionPlugin extends xajaxRequestPlugin
 		be used to determine if the request is for a registered function in
 		<xajaxFunctionPlugin->canProcessRequest>
 	*/
-	function xajaxFunctionPlugin()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxFunctionPlugin(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aFunctions = array();
 
@@ -132,7 +134,7 @@ class xajaxFunctionPlugin extends xajaxRequestPlugin
 				$xuf =& $aArgs[1];
 
 				if (false === is_a($xuf, 'xajaxUserFunction'))
-					$xuf =& new xajaxUserFunction($xuf);
+					$xuf = new xajaxUserFunction($xuf);
 
 				if (2 < count($aArgs))
 					if (is_array($aArgs[2]))

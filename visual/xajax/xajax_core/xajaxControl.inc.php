@@ -106,7 +106,9 @@ class xajaxControl
 		'children' - (array):  An array of <xajaxControl> derived objects that
 			will be the children of this control.
 	*/
-	function xajaxControl($sTag, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxControl(...$args) { return self::__construct(...$args); }
+	function __construct($sTag, $aConfiguration=array())
 	{
 		$this->sTag = $sTag;
 
@@ -456,7 +458,9 @@ class xajaxControlContainer extends xajaxControl
 		aConfiguration - (array):  See <xajaxControl->xajaxControl> for more
 			information.
 	*/
-	function xajaxControlContainer($sTag, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxControlContainer(...$args) { return self::__construct(...$args); }
+	function __construct($sTag, $aConfiguration=array())
 	{
 		xajaxControl::xajaxControl($sTag, $aConfiguration);
 

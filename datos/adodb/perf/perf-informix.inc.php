@@ -61,7 +61,9 @@ class perf_informix extends adodb_perf{
 
 	);
 
-	function perf_informix(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_informix(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		$this->conn = $conn;
 	}

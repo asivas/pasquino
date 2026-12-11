@@ -37,7 +37,9 @@ class ADODB_ado extends ADOConnection {
 	var $poorAffectedRows = true;
 	var $charPage;
 
-	function ADODB_ado()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_ado(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->_affectedRows = new VARIANT;
 	}
@@ -341,7 +343,9 @@ class ADORecordSet_ado extends ADORecordSet {
 	var $canSeek = true;
   	var $hideErrors = true;
 
-	function ADORecordSet_ado($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_ado(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

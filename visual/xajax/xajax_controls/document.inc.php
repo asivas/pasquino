@@ -36,7 +36,9 @@
 
 class clsDocument extends xajaxControlContainer
 {
-	function clsDocument($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDocument(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		if (isset($aConfiguration['attributes']))
 			trigger_error(
@@ -73,7 +75,9 @@ class clsDoctype extends xajaxControlContainer
 	var $sValidation;
 	var $sEncoding;
 	
-	function clsDocType($sFormat=null, $sVersion=null, $sValidation=null, $sEncoding='UTF-8')
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDoctype(...$args) { return self::__construct(...$args); }
+	function __construct($sFormat=null, $sVersion=null, $sValidation=null, $sEncoding='UTF-8')
 	{
 		if (null === $sFormat && false == defined('XAJAX_HTML_CONTROL_DOCTYPE_FORMAT'))
 			trigger_error('You must specify a doctype format.', E_USER_ERROR);
@@ -155,7 +159,9 @@ class clsDoctype extends xajaxControlContainer
 
 class clsHtml extends xajaxControlContainer
 {
-	function clsHtml($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsHtml(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('html', $aConfiguration);
 
@@ -168,7 +174,9 @@ class clsHead extends xajaxControlContainer
 {
 	var $objXajax;
 	
-	function clsHead($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsHead(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		$this->objXajax = null;
 		if (isset($aConfiguration['xajax']))
@@ -196,7 +204,9 @@ class clsHead extends xajaxControlContainer
 
 class clsBody extends xajaxControlContainer
 {
-	function clsBody($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBody(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('body', $aConfiguration);
 		
@@ -207,7 +217,9 @@ class clsBody extends xajaxControlContainer
 
 class clsScript extends xajaxControlContainer
 {
-	function clsScript($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsScript(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('script', $aConfiguration);
 
@@ -217,7 +229,9 @@ class clsScript extends xajaxControlContainer
 
 class clsStyle extends xajaxControlContainer
 {
-	function clsStyle($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsStyle(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('style', $aConfiguration);
 
@@ -227,7 +241,9 @@ class clsStyle extends xajaxControlContainer
 
 class clsLink extends xajaxControl
 {
-	function clsLink($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsLink(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('link', $aConfiguration);
 
@@ -237,7 +253,9 @@ class clsLink extends xajaxControl
 
 class clsMeta extends xajaxControl
 {
-	function clsMeta($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsMeta(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('meta', $aConfiguration);
 
@@ -247,7 +265,9 @@ class clsMeta extends xajaxControl
 
 class clsTitle extends xajaxControlContainer
 {
-	function clsTitle($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTitle(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('title', $aConfiguration);
 
@@ -265,7 +285,9 @@ class clsTitle extends xajaxControlContainer
 
 class clsBase extends xajaxControl
 {
-	function clsBase($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBase(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('base', $aConfiguration);
 
@@ -275,7 +297,9 @@ class clsBase extends xajaxControl
 
 class clsNoscript extends xajaxControlContainer
 {
-	function clsNoscript($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsNoscript(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('noscript', $aConfiguration);
 
@@ -285,7 +309,9 @@ class clsNoscript extends xajaxControlContainer
 
 class clsIframe extends xajaxControlContainer
 {
-	function clsIframe($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsIframe(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('iframe', $aConfiguration);
 
@@ -295,7 +321,9 @@ class clsIframe extends xajaxControlContainer
 
 class clsFrameset extends xajaxControlContainer
 {
-	function clsFrameset($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsFrameset(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('frameset', $aConfiguration);
 
@@ -305,7 +333,9 @@ class clsFrameset extends xajaxControlContainer
 
 class clsFrame extends xajaxControl
 {
-	function clsFrame($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsFrame(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('frame', $aConfiguration);
 
@@ -315,7 +345,9 @@ class clsFrame extends xajaxControl
 
 class clsNoframes extends xajaxControlContainer
 {
-	function clsNoframes($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsNoframes(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('noframes', $aConfiguration);
 

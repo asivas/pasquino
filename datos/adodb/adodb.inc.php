@@ -266,7 +266,9 @@ if (!defined('_ADODB_LAYER')) {
 
 		var $createdir = true; // requires creation of temp dirs
 
-		function ADODB_Cache_File()
+		/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+		function ADODB_Cache_File(...$args) { return self::__construct(...$args); }
+		function __construct()
 		{
 		global $ADODB_INCLUDED_CSV;
 			if (empty($ADODB_INCLUDED_CSV)) include_once(ADODB_DIR.'/adodb-csvlib.inc.php');
@@ -995,7 +997,7 @@ if (!defined('_ADODB_LAYER')) {
 				foreach($inputarr as $arr) {
 					$sql = ''; $i = 0;
 					//Use each() instead of foreach to reduce memory usage -mikefedyk
-					while(list(, $v) = each($arr)) {
+					foreach($arr as $v) {
 						$sql .= $sqlarr[$i];
 						// from Ron Baldwin <ron.baldwin#sourceprose.com>
 						// Only quote string types
@@ -2956,7 +2958,9 @@ http://www.stanford.edu/dept/itss/docs/oracle/10g/server.101/b10759/statements_1
 	 * @param queryID  	this is the queryID returned by ADOConnection->_query()
 	 *
 	 */
-	function ADORecordSet($queryID)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet(...$args) { return self::__construct(...$args); }
+	function __construct($queryID)
 	{
 		$this->_queryID = $queryID;
 	}
@@ -3965,7 +3969,9 @@ http://www.stanford.edu/dept/itss/docs/oracle/10g/server.101/b10759/statements_1
 		 * Constructor
 		 *
 		 */
-		function ADORecordSet_array($fakeid=1)
+		/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+		function ADORecordSet_array(...$args) { return self::__construct(...$args); }
+		function __construct($fakeid=1)
 		{
 		global $ADODB_FETCH_MODE,$ADODB_COMPAT_FETCH;
 

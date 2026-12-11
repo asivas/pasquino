@@ -54,7 +54,9 @@ class ADODB_ibase extends ADOConnection {
 	var $blobEncodeType = 'C';
 	var $role = false;
 
-	function ADODB_ibase()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_ibase(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		 if (defined('IBASE_DEFAULT')) $this->ibasetrans = IBASE_DEFAULT;
   	}
@@ -730,7 +732,9 @@ class ADORecordset_ibase extends ADORecordSet
 	var $bind=false;
 	var $_cacheType;
 
-	function ADORecordset_ibase($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_ibase(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 	global $ADODB_FETCH_MODE;
 

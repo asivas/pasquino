@@ -55,7 +55,9 @@ class ADODB_Pager {
 	//		if you have multiple on 1 page.
 	//		$id should be only be [a-z0-9]*
 	//
-	function ADODB_Pager(&$db,$sql,$id = 'adodb', $showPageLinks = false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_Pager(...$args) { return self::__construct(...$args); }
+	function __construct(&$db,$sql,$id = 'adodb', $showPageLinks = false)
 	{
 	global $PHP_SELF;
 

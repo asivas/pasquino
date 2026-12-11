@@ -66,7 +66,9 @@ class ADODB_ads extends ADOConnection {
   var $uCaseTables = true; // for meta* functions, uppercase table names
 
 
-  function ADODB_ads()
+  /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+  function ADODB_ads(...$args) { return self::__construct(...$args); }
+  function __construct()
   {
     $this->_haserrorfunctions = ADODB_PHPVER >= 0x4050;
     $this->_has_stupid_odbc_fetch_api_change = ADODB_PHPVER >= 0x4200;
@@ -654,7 +656,9 @@ class ADORecordSet_ads extends ADORecordSet {
   var $useFetchArray;
   var $_has_stupid_odbc_fetch_api_change;
 
-  function ADORecordSet_ads($id,$mode=false)
+  /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+  function ADORecordSet_ads(...$args) { return self::__construct(...$args); }
+  function __construct($id,$mode=false)
   {
     if ($mode === false) {
       global $ADODB_FETCH_MODE;

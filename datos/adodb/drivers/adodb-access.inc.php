@@ -29,7 +29,9 @@ class  ADODB_access extends ADODB_odbc {
 	var $hasTransactions = false;
 	var $upperCase = 'ucase';
 
-	function ADODB_access()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_access(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	global $ADODB_EXTENSION;
 
@@ -78,7 +80,9 @@ class  ADORecordSet_access extends ADORecordSet_odbc {
 
 	var $databaseType = "access";
 
-	function ADORecordSet_access($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_access(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);
 	}

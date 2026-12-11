@@ -48,7 +48,9 @@ class xajaxLanguageManager
 		
 		Construct and initialize the one and only xajax language manager object.
 	*/
-	function xajaxLanguageManager()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxLanguageManager(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aMessages = array();
 		

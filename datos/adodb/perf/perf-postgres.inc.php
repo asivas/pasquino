@@ -87,7 +87,9 @@ class perf_postgres extends adodb_perf{
 		false
 	);
 
-	function perf_postgres(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_postgres(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		$this->conn = $conn;
 	}

@@ -62,7 +62,9 @@ class xajaxPluginManager
 		
 		Construct and initialize the one and only xajax plugin manager.
 	*/
-	function xajaxPluginManager()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxPluginManager(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aRequestPlugins = array();
 		$this->aResponsePlugins = array();

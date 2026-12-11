@@ -20,7 +20,9 @@ class ADODB_sybase_ase extends ADODB_sybase {
 	 var $metaColumnsSQL = "SELECT syscolumns.name AS field_name, systypes.name AS type, systypes.length AS width FROM sysobjects, syscolumns, systypes WHERE sysobjects.name='%s' AND syscolumns.id = sysobjects.id AND systypes.type=syscolumns.type";
 	 var $metaDatabasesSQL ="SELECT a.name FROM master.dbo.sysdatabases a, master.dbo.syslogins b WHERE a.suid = b.suid and a.name like '%' and a.name != 'tempdb' and a.status3 != 256  order by 1";
 
-	function ADODB_sybase_ase()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_sybase_ase(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -110,7 +112,9 @@ class ADODB_sybase_ase extends ADODB_sybase {
 
 class adorecordset_sybase_ase extends ADORecordset_sybase {
 var $databaseType = "sybase_ase";
-function ADORecordset_sybase_ase($id,$mode=false)
+/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+function adorecordset_sybase_ase(...$args) { return self::__construct(...$args); }
+function __construct($id,$mode=false)
 	{
 		$this->ADORecordSet_sybase($id,$mode);
 	}

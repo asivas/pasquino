@@ -43,7 +43,9 @@ class ADODB_ldap extends ADOConnection {
 	# error on binding, eg. "Binding: invalid credentials"
 	var $_bind_errmsg = "Binding: %s";
 
-	function ADODB_ldap()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_ldap(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -290,7 +292,9 @@ class ADORecordSet_ldap extends ADORecordSet{
 	var $canSeek = false;
 	var $_entryID; /* keeps track of the entry resource identifier */
 
-	function ADORecordSet_ldap($queryID,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_ldap(...$args) { return self::__construct(...$args); }
+	function __construct($queryID,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

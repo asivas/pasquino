@@ -21,7 +21,9 @@ class ADODB_oci805 extends ADODB_oci8 {
 	var $databaseType = "oci805";
 	var $connectSID = true;
 
-	function ADODB_oci805()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_oci805(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_oci8();
 	}
@@ -51,7 +53,9 @@ class ADODB_oci805 extends ADODB_oci8 {
 
 class ADORecordset_oci805 extends ADORecordset_oci8 {
 	var $databaseType = "oci805";
-	function ADORecordset_oci805($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_oci805(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordset_oci8($id,$mode);
 	}

@@ -136,7 +136,9 @@ class dbObject {
 	/**
 	* NOP
 	*/
-	function dbObject( &$parent, $attributes = NULL ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function dbObject(...$args) { return self::__construct(...$args); }
+	function __construct( &$parent, $attributes = NULL ) {
 		$this->parent = $parent;
 	}
 
@@ -273,7 +275,9 @@ class dbTable extends dbObject {
 	* @param string $prefix DB Object prefix
 	* @param array $attributes Array of table attributes.
 	*/
-	function dbTable( &$parent, $attributes = NULL ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function dbTable(...$args) { return self::__construct(...$args); }
+	function __construct( &$parent, $attributes = NULL ) {
 		$this->parent = $parent;
 		$this->name = $this->prefix($attributes['NAME']);
 	}
@@ -683,7 +687,9 @@ class dbIndex extends dbObject {
 	*
 	* @internal
 	*/
-	function dbIndex( &$parent, $attributes = NULL ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function dbIndex(...$args) { return self::__construct(...$args); }
+	function __construct( &$parent, $attributes = NULL ) {
 		$this->parent = $parent;
 
 		$this->name = $this->prefix ($attributes['NAME']);
@@ -828,7 +834,9 @@ class dbData extends dbObject {
 	*
 	* @internal
 	*/
-	function dbData( &$parent, $attributes = NULL ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function dbData(...$args) { return self::__construct(...$args); }
+	function __construct( &$parent, $attributes = NULL ) {
 		$this->parent = $parent;
 	}
 
@@ -1084,7 +1092,9 @@ class dbQuerySet extends dbObject {
 	* @param object $parent Parent object
 	* @param array $attributes Attributes
 	*/
-	function dbQuerySet( &$parent, $attributes = NULL ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function dbQuerySet(...$args) { return self::__construct(...$args); }
+	function __construct( &$parent, $attributes = NULL ) {
 		$this->parent = $parent;
 
 		// Overrides the manual prefix key
@@ -1405,7 +1415,9 @@ class adoSchema {
 	*
 	* @param object $db ADOdb database connection object.
 	*/
-	function adoSchema( $db ) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function adoSchema(...$args) { return self::__construct(...$args); }
+	function __construct( $db ) {
 		// Initialize the environment
 		$this->mgq = get_magic_quotes_runtime();
 		#set_magic_quotes_runtime(0);

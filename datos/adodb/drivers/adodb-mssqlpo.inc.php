@@ -28,7 +28,9 @@ class ADODB_mssqlpo extends ADODB_mssql {
 	var $databaseType = "mssqlpo";
 	var $concat_operator = '||';
 
-	function ADODB_mssqlpo()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_mssqlpo(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		ADODB_mssql::ADODB_mssql();
 	}
@@ -54,7 +56,9 @@ class ADODB_mssqlpo extends ADODB_mssql {
 
 class ADORecordset_mssqlpo extends ADORecordset_mssql {
 	var $databaseType = "mssqlpo";
-	function ADORecordset_mssqlpo($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_mssqlpo(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordset_mssql($id,$mode);
 	}

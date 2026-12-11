@@ -21,7 +21,9 @@ class ADODB_firebird extends ADODB_ibase {
 
 	var $sysTimeStamp = "CURRENT_TIMESTAMP"; //"cast('NOW' as timestamp)";
 
-	function ADODB_firebird()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_firebird(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_ibase();
 	}
@@ -69,7 +71,9 @@ class  ADORecordSet_firebird extends ADORecordSet_ibase {
 
 	var $databaseType = "firebird";
 
-	function ADORecordSet_firebird($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_firebird(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordSet_ibase($id,$mode);
 	}

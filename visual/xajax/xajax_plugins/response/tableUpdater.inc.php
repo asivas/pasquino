@@ -61,7 +61,9 @@ class clsTableUpdater extends xajaxResponsePlugin
 		
 		Constructs and initializes an instance of the table updater class.
 	*/
-	function clsTableUpdater()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTableUpdater(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->sDefer = '';
 		$this->sJavascriptURI = '';
