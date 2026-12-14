@@ -26,7 +26,9 @@ class ADODB_oci8quercus extends ADODB_oci8 {
 	var $databaseType = 'oci8quercus';
 	var $dataProvider = 'oci8';
 
-	function ADODB_oci8quercus()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_oci8quercus(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -40,7 +42,9 @@ class ADORecordset_oci8quercus extends ADORecordset_oci8 {
 
 	var $databaseType = 'oci8quercus';
 
-	function ADORecordset_oci8quercus($queryID,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_oci8quercus(...$args) { return self::__construct(...$args); }
+	function __construct($queryID,$mode=false)
 	{
 		$this->ADORecordset_oci8($queryID,$mode);
 	}

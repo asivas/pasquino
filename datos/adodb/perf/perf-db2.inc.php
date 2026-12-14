@@ -56,7 +56,9 @@ class perf_db2 extends adodb_perf{
 	);
 
 
-	function perf_db2(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_db2(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		$this->conn = $conn;
 	}

@@ -65,7 +65,9 @@ class perf_mssql extends adodb_perf{
 	);
 
 
-	function perf_mssql(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_mssql(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		if ($conn->dataProvider == 'odbc') {
 			$this->sql1 = 'sql1';

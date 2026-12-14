@@ -68,6 +68,15 @@ RUN set -eux; \
     pear clear-cache; \
     rm -rf /tmp/pear ~/.pearrc
 
+# Auth 1.6.4, HTML_QuickForm 3.2.16, Net_URL y otros PEAR no tienen versión para PHP 8:
+# se adaptan en el lugar (`=& new`, constructores PHP 4, `$str{0}`). Ver docker/php/patch-pear-php8.php
+COPY docker/php/patch-pear-php8.php /usr/local/bin/patch-pear-php8.php
+RUN set -eux; \
+    php /usr/local/bin/patch-pear-php8.php /usr/local/lib/php Auth.php Auth HTML Net XML MDB2.php MDB2 DB.php DB Log.php Log Mail.php Mail File.php File; \
+    for f in $(find /usr/local/lib/php/Auth* /usr/local/lib/php/HTML /usr/local/lib/php/Net /usr/local/lib/php/MDB2* /usr/local/lib/php/Mail* /usr/local/lib/php/Log* -name '*.php' -not -path '*/tests/*' -not -path '*/docs/*'); do \
+        php -l "$f" >/dev/null; \
+    done
+
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 # PHP: configuración de producción + la de pasquino (include_path, límites por ENV, hardening)

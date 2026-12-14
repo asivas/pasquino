@@ -212,7 +212,9 @@
   //   Note that no real action is taken, if the archive does not exist it is not
   //   created. Use create() for that.
   // --------------------------------------------------------------------------------
-  function PclZip($p_zipname)
+  /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+  function PclZip(...$args) { return self::__construct(...$args); }
+  function __construct($p_zipname)
   {
 
     // ----- Tests the zlib

@@ -88,7 +88,9 @@ class xajaxResponse
 		
 		Create and initialize a xajaxResponse object.
 	*/
-	function xajaxResponse()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxResponse(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		//SkipDebug
 		if (0 < func_num_args()) {
@@ -1806,7 +1808,9 @@ class xajaxCustomResponse
 	var $sCharacterEncoding;
 	var $bOutputEntities;
 	
-	function xajaxCustomResponse($sContentType)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxCustomResponse(...$args) { return self::__construct(...$args); }
+	function __construct($sContentType)
 	{
 		$this->sOutput = '';
 		$this->sContentType = $sContentType;

@@ -163,7 +163,9 @@ class ADODB_mssql_n extends ADODB_mssql {
 
 class ADORecordset_mssql_n extends ADORecordset_mssql {
 	var $databaseType = "mssql_n";
-	function ADORecordset_mssql_n($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_mssql_n(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordset_mssql($id,$mode);
 	}

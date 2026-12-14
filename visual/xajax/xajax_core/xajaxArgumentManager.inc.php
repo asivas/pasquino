@@ -319,7 +319,9 @@ class xajaxArgumentManager
 		Initializes configuration settings to their default values and reads
 		the argument data from the GET or POST data.
 	*/
-	function xajaxArgumentManager()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxArgumentManager(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aArgs = array();
 		

@@ -69,7 +69,9 @@ class ADODB_Encrypt_MCrypt {
 
 	/**
 	 */
-	function ADODB_Encrypt_MCrypt($cipher = null, $mode = null, $source = null) {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_Encrypt_MCrypt(...$args) { return self::__construct(...$args); }
+	function __construct($cipher = null, $mode = null, $source = null) {
 		if (!$cipher) {
 			$cipher = MCRYPT_RIJNDAEL_256;
 		}

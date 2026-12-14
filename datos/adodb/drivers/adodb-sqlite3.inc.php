@@ -34,7 +34,9 @@ class ADODB_sqlite3 extends ADOConnection {
 	var $fmtTimeStamp = "'Y-m-d H:i:s'";
 
 	//function ADODB_sqlite3() **change
-	function ADODB_sqlite3()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_sqlite3(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -342,7 +344,9 @@ class ADORecordset_sqlite3 extends ADORecordSet {
 	var $bind = false;
 
 	//function ADORecordset_sqlite($queryID,$mode=false)**change
-	function ADORecordset_sqlite3($queryID,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_sqlite3(...$args) { return self::__construct(...$args); }
+	function __construct($queryID,$mode=false)
 	{
 
 		if ($mode === false) {

@@ -35,7 +35,9 @@
 
 class clsLiteral extends xajaxControl
 {
-	function clsLiteral($sText)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsLiteral(...$args) { return self::__construct(...$args); }
+	function __construct($sText)
 	{
 		xajaxControl::xajaxControl('CDATA');
 
@@ -51,7 +53,9 @@ class clsLiteral extends xajaxControl
 
 class clsBr extends xajaxControl
 {
-	function clsBr($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBr(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('br', $aConfiguration);
 		
@@ -62,7 +66,9 @@ class clsBr extends xajaxControl
 
 class clsHr extends xajaxControl
 {
-	function clsHr($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsHr(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('hr', $aConfiguration);
 		
@@ -73,7 +79,9 @@ class clsHr extends xajaxControl
 
 class clsInlineContainer extends xajaxControlContainer
 {
-	function clsInlineContainer($sTag, $aConfiguration)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsInlineContainer(...$args) { return self::__construct(...$args); }
+	function __construct($sTag, $aConfiguration)
 	{
 		xajaxControlContainer::xajaxControlContainer($sTag, $aConfiguration);
 		
@@ -84,7 +92,9 @@ class clsInlineContainer extends xajaxControlContainer
 
 class clsSub extends clsInlineContainer
 {
-	function clsSub($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSub(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('sub', $aConfiguration);
 	}
@@ -92,7 +102,9 @@ class clsSub extends clsInlineContainer
 
 class clsSup extends xajaxControlContainer
 {
-	function clsSup($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSup(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('sup', $aConfiguration);
 	}
@@ -100,7 +112,9 @@ class clsSup extends xajaxControlContainer
 
 class clsEm extends clsInlineContainer
 {
-	function clsEm($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsEm(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('em', $aConfiguration);
 	}
@@ -108,7 +122,9 @@ class clsEm extends clsInlineContainer
 
 class clsStrong extends clsInlineContainer
 {
-	function clsStrong($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsStrong(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('strong', $aConfiguration);
 	}
@@ -116,7 +132,9 @@ class clsStrong extends clsInlineContainer
 
 class clsCite extends clsInlineContainer
 {
-	function clsCite($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsCite(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('cite', $aConfiguration);
 	}
@@ -124,7 +142,9 @@ class clsCite extends clsInlineContainer
 
 class clsDfn extends clsInlineContainer
 {
-	function clsDfn($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDfn(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('dfn', $aConfiguration);
 	}
@@ -132,7 +152,9 @@ class clsDfn extends clsInlineContainer
 
 class clsCode extends clsInlineContainer
 {
-	function clsCode($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsCode(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('code', $aConfiguration);
 	}
@@ -140,7 +162,9 @@ class clsCode extends clsInlineContainer
 
 class clsSamp extends clsInlineContainer
 {
-	function clsSamp($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSamp(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('samp', $aConfiguration);
 	}
@@ -148,7 +172,9 @@ class clsSamp extends clsInlineContainer
 
 class clsKbd extends clsInlineContainer
 {
-	function clsKbd($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsKbd(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('kbd', $aConfiguration);
 	}
@@ -156,7 +182,9 @@ class clsKbd extends clsInlineContainer
 
 class clsVar extends clsInlineContainer
 {
-	function clsVar($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsVar(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('var', $aConfiguration);
 	}
@@ -164,7 +192,9 @@ class clsVar extends clsInlineContainer
 
 class clsAbbr extends clsInlineContainer
 {
-	function clsAbbr($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsAbbr(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('abbr', $aConfiguration);
 	}
@@ -172,7 +202,9 @@ class clsAbbr extends clsInlineContainer
 
 class clsAcronym extends clsInlineContainer
 {
-	function clsAcronym($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsAcronym(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('acronym', $aConfiguration);
 	}
@@ -180,7 +212,9 @@ class clsAcronym extends clsInlineContainer
 
 class clsTt extends clsInlineContainer
 {
-	function clsTt($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTt(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('tt', $aConfiguration);
 	}
@@ -188,7 +222,9 @@ class clsTt extends clsInlineContainer
 
 class clsItalic extends clsInlineContainer
 {
-	function clsItalic($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsItalic(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('i', $aConfiguration);
 	}
@@ -196,7 +232,9 @@ class clsItalic extends clsInlineContainer
 
 class clsBold extends clsInlineContainer
 {
-	function clsBold($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBold(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('b', $aConfiguration);
 	}
@@ -204,7 +242,9 @@ class clsBold extends clsInlineContainer
 
 class clsBig extends clsInlineContainer
 {
-	function clsBig($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBig(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('big', $aConfiguration);
 	}
@@ -213,7 +253,9 @@ class clsBig extends clsInlineContainer
 
 class clsSmall extends clsInlineContainer
 {
-	function clsSmall($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSmall(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('small', $aConfiguration);
 	}
@@ -221,7 +263,9 @@ class clsSmall extends clsInlineContainer
 
 class clsIns extends clsInlineContainer
 {
-	function clsIns($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsIns(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('ins', $aConfiguration);
 	}
@@ -229,7 +273,9 @@ class clsIns extends clsInlineContainer
 
 class clsDel extends clsInlineContainer
 {
-	function clsDel($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDel(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('del', $aConfiguration);
 	}
@@ -237,7 +283,9 @@ class clsDel extends clsInlineContainer
 
 class clsHeadline extends xajaxControlContainer
 {
-	function clsHeadline($sType, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsHeadline(...$args) { return self::__construct(...$args); }
+	function __construct($sType, $aConfiguration=array())
 	{
 		if (0 < strpos($sType, '123456'))
 			trigger_error('Invalid type for headline control; should be 1,2,3,4,5 or 6.'
@@ -253,7 +301,9 @@ class clsHeadline extends xajaxControlContainer
 
 class clsAddress extends clsInlineContainer
 {
-	function clsAddress($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsAddress(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('address', $aConfiguration);
 	}
@@ -261,7 +311,9 @@ class clsAddress extends clsInlineContainer
 
 class clsParagraph extends clsInlineContainer
 {
-	function clsParagraph($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsParagraph(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('p', $aConfiguration);
 	}
@@ -269,7 +321,9 @@ class clsParagraph extends clsInlineContainer
 
 class clsBlockquote extends clsInlineContainer
 {
-	function clsBlockquote($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsBlockquote(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('blockquote', $aConfiguration);
 	}
@@ -277,7 +331,9 @@ class clsBlockquote extends clsInlineContainer
 
 class clsPre extends clsInlineContainer
 {
-	function clsPre($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsPre(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsInlineContainer::clsInlineContainer('pre', $aConfiguration);
 	}

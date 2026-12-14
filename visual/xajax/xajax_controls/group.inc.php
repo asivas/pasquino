@@ -35,7 +35,9 @@
 
 class clsList extends xajaxControlContainer
 {
-	function clsList($sTag, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsList(...$args) { return self::__construct(...$args); }
+	function __construct($sTag, $aConfiguration=array())
 	{
 		$this->clearEvent_AddItem();
 			
@@ -73,7 +75,7 @@ class clsList extends xajaxControlContainer
 	
 	function &_onAddItem($mItem, $mConfiguration)
 	{
-		$objItem =& new clsLI(array(
+		$objItem = new clsLI(array(
 			'child' => new clsLiteral($mItem)
 			));
 		return $objItem;
@@ -82,7 +84,9 @@ class clsList extends xajaxControlContainer
 
 class clsUL extends clsList
 {
-	function clsUL($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsUL(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsList::clsList('ul', $aConfiguration);
 	}
@@ -90,7 +94,9 @@ class clsUL extends clsList
 
 class clsOL extends clsList
 {
-	function clsOL($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsOL(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsList::clsList('ol', $aConfiguration);
 	}
@@ -98,7 +104,9 @@ class clsOL extends clsList
 
 class clsLI extends xajaxControlContainer
 {
-	function clsLI($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsLI(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('li', $aConfiguration);
 
@@ -109,7 +117,9 @@ class clsLI extends xajaxControlContainer
 
 class clsDl extends xajaxControlContainer
 {
-	function clsDl($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDl(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('dl', $aConfiguration);
 
@@ -119,7 +129,9 @@ class clsDl extends xajaxControlContainer
 
 class clsDt extends xajaxControlContainer
 {
-	function clsDt($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDt(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('dt', $aConfiguration);
 
@@ -130,7 +142,9 @@ class clsDt extends xajaxControlContainer
 
 class clsDd extends xajaxControlContainer
 {
-	function clsDd($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsDd(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('dd', $aConfiguration);
 
@@ -144,7 +158,9 @@ class clsTableRowContainer extends xajaxControlContainer
 	var $eventAddRow;
 	var $eventAddRowCell;
 	
-	function clsTableRowContainer($sTag, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTableRowContainer(...$args) { return self::__construct(...$args); }
+	function __construct($sTag, $aConfiguration=array())
 	{
 		$this->clearEvent_AddRow();
 		$this->clearEvent_AddRowCell();
@@ -195,7 +211,7 @@ class clsTableRowContainer extends xajaxControlContainer
 	
 	function &_onAddRow($aCells, $mConfiguration=null)
 	{
-		$objTableRow =& new clsTr();
+		$objTableRow = new clsTr();
 		if (null != $this->eventAddRowCell)
 			$objTableRow->setEvent_AddCell($this->eventAddRowCell);
 		$objTableRow->addCells($aCells, $mConfiguration);
@@ -227,7 +243,9 @@ class clsTable extends xajaxControlContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTable($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTable(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		$this->clearEvent_AddHeader();
 		$this->clearEvent_AddHeaderRow();
@@ -375,7 +393,7 @@ class clsTable extends xajaxControlContainer
 	
 	function &_onAddHeader($aRows, $mConfiguration)
 	{
-		$objTableHeader =& new clsThead();
+		$objTableHeader = new clsThead();
 		if (null != $this->eventAddHeaderRow)
 			$objTableHeader->setEvent_AddRow($this->eventAddHeaderRow);
 		if (null != $this->eventAddHeaderRowCell)
@@ -385,7 +403,7 @@ class clsTable extends xajaxControlContainer
 	}
 	function &_onAddBody($aRows, $mConfiguration)
 	{
-		$objTableBody =& new clsTbody();
+		$objTableBody = new clsTbody();
 		if (null != $this->eventAddBodyRow)
 			$objTableBody->setEvent_AddRow($this->eventAddBodyRow);
 		if (null != $this->eventAddBodyRowCell)
@@ -395,7 +413,7 @@ class clsTable extends xajaxControlContainer
 	}
 	function &_onAddFooter($aRows, $mConfiguration)
 	{
-		$objTableFooter =& new clsTfoot();
+		$objTableFooter = new clsTfoot();
 		if (null != $this->eventAddFooterRow)
 			$objTableFooter->setEvent_AddRow($this->eventAddFooterRow);
 		if (null != $this->eventAddFooterRowCell)
@@ -407,7 +425,9 @@ class clsTable extends xajaxControlContainer
 
 class clsCaption extends xajaxControlContainer
 {
-	function clsCaption($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsCaption(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('caption', $aConfiguration);
 
@@ -417,7 +437,9 @@ class clsCaption extends xajaxControlContainer
 
 class clsColgroup extends xajaxControlContainer
 {
-	function clsColgroup($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsColgroup(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('colgroup', $aConfiguration);
 
@@ -428,7 +450,9 @@ class clsColgroup extends xajaxControlContainer
 
 class clsCol extends xajaxControl
 {
-	function clsCol($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsCol(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('col');
 
@@ -446,7 +470,9 @@ class clsThead extends clsTableRowContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsThead($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsThead(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsTableRowContainer::clsTableRowContainer('thead', $aConfiguration);
 	}
@@ -462,7 +488,9 @@ class clsTbody extends clsTableRowContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTbody($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTbody(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsTableRowContainer::clsTableRowContainer('tbody', $aConfiguration);
 	}
@@ -478,7 +506,9 @@ class clsTfoot extends clsTableRowContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTfoot($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTfoot(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		clsTableRowContainer::clsTableRowContainer('tfoot', $aConfiguration);
 	}
@@ -496,7 +526,9 @@ class clsTr extends xajaxControlContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTr($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTr(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		$this->clearEvent_AddCell();
 			
@@ -552,7 +584,9 @@ class clsTd extends xajaxControlContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTd($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTd(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('td', $aConfiguration);
 
@@ -570,7 +604,9 @@ class clsTh extends xajaxControlContainer
 		
 		Constructs and initializes an instance of the class.
 	*/
-	function clsTh($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTh(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('th', $aConfiguration);
 

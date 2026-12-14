@@ -56,7 +56,9 @@ class xajaxResponseManager
 		
 		Construct and initialize the one and only xajaxResponseManager object.
 	*/
-	function xajaxResponseManager()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxResponseManager(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->objResponse = NULL;
 		$this->aDebugMessages = array();

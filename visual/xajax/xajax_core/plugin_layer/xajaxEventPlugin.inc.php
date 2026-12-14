@@ -72,7 +72,9 @@ class xajaxEventPlugin extends xajaxRequestPlugin
 	/*
 		Function: xajaxEventPlugin
 	*/
-	function xajaxEventPlugin()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxEventPlugin(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->aEvents = array();
 
@@ -127,7 +129,7 @@ class xajaxEventPlugin extends xajaxRequestPlugin
 
 				if (false === isset($this->aEvents[$sEvent]))
 				{
-					$xe =& new xajaxEvent($sEvent);
+					$xe = new xajaxEvent($sEvent);
 
 					if (2 < count($aArgs))
 						if (is_array($aArgs[2]))
@@ -151,7 +153,7 @@ class xajaxEventPlugin extends xajaxRequestPlugin
 						$xuf =& $aArgs[2];
 
 						if (false === is_a($xuf, 'xajaxUserFunction'))
-							$xuf =& new xajaxUserFunction($xuf);
+							$xuf = new xajaxUserFunction($xuf);
 
 						$objEvent =& $this->aEvents[$sEvent];
 						$objEvent->addHandler($xuf);

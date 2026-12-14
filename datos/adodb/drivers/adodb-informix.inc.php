@@ -32,7 +32,9 @@ class ADODB_informix extends ADODB_informix72 {
 class ADORecordset_informix extends ADORecordset_informix72 {
 	var $databaseType = "informix";
 
-	function ADORecordset_informix($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_informix(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordset_informix72($id,$mode);
 	}

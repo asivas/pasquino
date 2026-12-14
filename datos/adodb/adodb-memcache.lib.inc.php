@@ -48,7 +48,9 @@ $db->CacheExecute($sql);
 		var $_connected = false;
 		var $_memcache = false;
 
-		function ADODB_Cache_MemCache(&$obj)
+		/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+		function ADODB_Cache_MemCache(...$args) { return self::__construct(...$args); }
+		function __construct(&$obj)
 		{
 			$this->hosts = $obj->memCacheHost;
 			$this->port = $obj->memCachePort;

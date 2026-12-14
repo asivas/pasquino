@@ -52,7 +52,9 @@ class xajaxCallableObject
 		
 		obj - (object):  The object to reference.
 	*/
-	function xajaxCallableObject(&$obj)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxCallableObject(...$args) { return self::__construct(...$args); }
+	function __construct(&$obj)
 	{
 		$this->obj =& $obj;
 		$this->aConfiguration = array();
@@ -115,8 +117,7 @@ class xajaxCallableObject
 			if ($sClass == $sMethodName)
 				$bInclude = false;
 			if ($bInclude)
-				$aRequests[strtolower($sMethodName)] =& 
-					new xajaxRequest("{$sXajaxPrefix}{$sClass}.{$sMethodName}");
+				$aRequests[strtolower($sMethodName)] = new xajaxRequest("{$sXajaxPrefix}{$sClass}.{$sMethodName}");
 		}
 
 		return $aRequests;

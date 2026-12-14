@@ -31,7 +31,9 @@ class  ADODB_odbc_oracle extends ADODB_odbc {
 
 	//var $_bindInputArray = false;
 
-	function ADODB_odbc_oracle()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_odbc_oracle(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_odbc();
 	}
@@ -107,7 +109,9 @@ class  ADORecordSet_odbc_oracle extends ADORecordSet_odbc {
 
 	var $databaseType = 'odbc_oracle';
 
-	function ADORecordSet_odbc_oracle($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_odbc_oracle(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);
 	}

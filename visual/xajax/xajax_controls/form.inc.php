@@ -36,7 +36,9 @@
 
 class clsForm extends xajaxControlContainer
 {
-	function clsForm($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsForm(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		if (false == isset($aConfiguration['attributes']))
 			$aConfiguration['attributes'] = array();
@@ -51,7 +53,9 @@ class clsForm extends xajaxControlContainer
 
 class clsInput extends xajaxControl
 {
-	function clsInput($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsInput(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControl::xajaxControl('input', $aConfiguration);
 	}
@@ -63,18 +67,20 @@ class clsInputWithLabel extends clsInput
 	var $sWhere;
 	var $objBreak;
 	
-	function clsInputWithLabel($sLabel, $sWhere, $aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsInputWithLabel(...$args) { return self::__construct(...$args); }
+	function __construct($sLabel, $sWhere, $aConfiguration=array())
 	{
 		clsInput::clsInput($aConfiguration);
 		
-		$this->objLabel =& new clsLabel(array(
+		$this->objLabel = new clsLabel(array(
 			'child' => new clsLiteral($sLabel)
 			));
 		$this->objLabel->setControl($this);
 		
 		$this->sWhere = $sWhere;
 		
-		$this->objBreak =& new clsBr();
+		$this->objBreak = new clsBr();
 	}
 	
 	function printHTML($sIndent='')
@@ -109,7 +115,9 @@ class clsSelect extends xajaxControlContainer
 		Construct and initialize an instance of the class.  See <xajaxControlContainer>
 		for details regarding the aConfiguration parameter.
 	*/
-	function clsSelect($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsSelect(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('select', $aConfiguration);
 	}
@@ -126,7 +134,7 @@ class clsSelect extends xajaxControlContainer
 	*/
 	function addOption($sValue, $sText)
 	{
-		$optionNew =& new clsOption();
+		$optionNew = new clsOption();
 		$optionNew->setValue($sValue);
 		$optionNew->setText($sText);
 		$this->addChild($optionNew);
@@ -164,7 +172,9 @@ class clsSelect extends xajaxControlContainer
 */
 class clsOptionGroup extends xajaxControlContainer
 {
-	function clsOptionGroup($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsOptionGroup(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('optgroup', $aConfiguration);
 	}
@@ -181,7 +191,7 @@ class clsOptionGroup extends xajaxControlContainer
 	*/
 	function addOption($sValue, $sText)
 	{
-		$optionNew =& new clsOption();
+		$optionNew = new clsOption();
 		$optionNew->setValue($sValue);
 		$optionNew->setText($sText);
 		$this->addChild($optionNew);
@@ -227,7 +237,9 @@ class clsOption extends xajaxControlContainer
 		Constructs and initializes an instance of this class.  See <xajaxControlContainer>
 		for more information regarding the aConfiguration parameter.
 	*/
-	function clsOption($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsOption(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('option', $aConfiguration);
 	}
@@ -258,7 +270,9 @@ class clsOption extends xajaxControlContainer
 
 class clsTextArea extends xajaxControlContainer
 {
-	function clsTextArea($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsTextArea(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('textarea', $aConfiguration);
 		
@@ -270,7 +284,9 @@ class clsLabel extends xajaxControlContainer
 {
 	var $objFor;
 
-	function clsLabel($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsLabel(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('label', $aConfiguration);
 	}
@@ -296,7 +312,9 @@ class clsLabel extends xajaxControlContainer
 
 class clsFieldset extends xajaxControlContainer
 {
-	function clsFieldset($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsFieldset(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('fieldset', $aConfiguration);
 		
@@ -306,7 +324,9 @@ class clsFieldset extends xajaxControlContainer
 
 class clsLegend extends xajaxControlContainer
 {
-	function clsLegend($aConfiguration=array())
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function clsLegend(...$args) { return self::__construct(...$args); }
+	function __construct($aConfiguration=array())
 	{
 		xajaxControlContainer::xajaxControlContainer('legend', $aConfiguration);
 		

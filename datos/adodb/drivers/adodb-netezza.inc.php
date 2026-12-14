@@ -48,7 +48,9 @@ class ADODB_netezza extends ADODB_postgres64 {
 							// http://bugs.php.net/bug.php?id=25404
 
 
-	function ADODB_netezza()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_netezza(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 
 	}
@@ -139,7 +141,9 @@ class ADORecordSet_netezza extends ADORecordSet_postgres64
 	var $databaseType = "netezza";
 	var $canSeek = true;
 
-	function ADORecordSet_netezza($queryID,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_netezza(...$args) { return self::__construct(...$args); }
+	function __construct($queryID,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

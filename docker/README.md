@@ -8,7 +8,8 @@ Reemplaza a `asivas/pasquino:2.1-*` (Ubuntu + PHP 5.6 + supervisor + git clone e
 - `php:8.3-apache` (Debian bookworm). La versión se cambia con `--build-arg PHP_VERSION=8.4`.
 - Framework copiado en `/var/pasquino` **en build** (no se clona en runtime) y agregado al `include_path`
   (`.:/usr/local/lib/php:/var/pasquino`), así `require 'SistemaFCE/modulo/BaseMod.class.php'` funciona igual que antes.
-- Paquetes PEAR del framework (Auth, MDB2 + mysqli, HTML_QuickForm, Log, DB, Mail, ...) en `/usr/local/lib/php`.
+- Paquetes PEAR del framework (Auth, MDB2 + mysqli, HTML_QuickForm, Log, DB, Mail, ...) en `/usr/local/lib/php`, adaptados a PHP 8 con `docker/php/patch-pear-php8.php` (Auth y HTML_QuickForm no tienen versión nueva).
+- `docker/php/pasquino-prepend.php` (auto_prepend_file): mysqli sin excepciones y reemplazos de `create_function` y `get_magic_quotes_*` para código heredado.
 - Extensiones: mysqli, pdo_mysql, gd, intl, zip, tidy, gettext, bcmath, soap, opcache.
   (`mcrypt`, `xmlrpc` y `mysql_*` ya no existen en PHP 8.)
 - Aliases de Apache de los recursos de pasquino (`/js/jquery`, `/bootstrap`, `/ckeditor`, `/sistemafce`, ...)

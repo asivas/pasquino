@@ -31,7 +31,9 @@ class ADODB_SAPDB extends ADODB_odbc {
 	var $hasInsertId = true;
 	var $_bindInputArray = true;
 
-	function ADODB_SAPDB()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_SAPDB(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		//if (strncmp(PHP_OS,'WIN',3) === 0) $this->curmode = SQL_CUR_USE_ODBC;
 		$this->ADODB_odbc();
@@ -174,7 +176,9 @@ class  ADORecordSet_sapdb extends ADORecordSet_odbc {
 
 	var $databaseType = "sapdb";
 
-	function ADORecordSet_sapdb($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_sapdb(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordSet_odbc($id,$mode);
 	}

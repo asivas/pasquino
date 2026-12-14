@@ -81,7 +81,9 @@ class perf_mysql extends adodb_perf{
 		false
 	);
 
-	function perf_mysql(&$conn)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function perf_mysql(...$args) { return self::__construct(...$args); }
+	function __construct(&$conn)
 	{
 		$this->conn = $conn;
 	}

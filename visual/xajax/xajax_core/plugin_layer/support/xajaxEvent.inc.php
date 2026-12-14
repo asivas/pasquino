@@ -59,7 +59,9 @@ class xajaxEvent
 		
 		Construct and initialize this <xajaxEvent> object.
 	*/
-	function xajaxEvent($sName)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxEvent(...$args) { return self::__construct(...$args); }
+	function __construct($sName)
 	{
 		$this->sName = $sName;
 		$this->aConfiguration = array();

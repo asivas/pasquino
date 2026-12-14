@@ -36,7 +36,9 @@ class ADODB_csv extends ADOConnection {
 	var $hasTransactions = false;
 	var $_errorNo = false;
 
-	function ADODB_csv()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_csv(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -191,7 +193,9 @@ class ADODB_csv extends ADOConnection {
 } // class
 
 class ADORecordset_csv extends ADORecordset {
-	function ADORecordset_csv($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordset_csv(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		$this->ADORecordset($id,$mode);
 	}

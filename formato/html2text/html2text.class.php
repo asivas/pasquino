@@ -39,7 +39,9 @@ class Html2Text {
     var $TOKEN_UL       = 4;
     var $TOKEN_ENDUL    = 5;
    
-    function Html2Text ($aHtmlText, $aMaxColumns) {
+    /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+    function Html2Text(...$args) { return self::__construct(...$args); }
+    function __construct ($aHtmlText, $aMaxColumns) {
         $this->iHtmlText = $aHtmlText;
         $this->iMaxColumns = $aMaxColumns;
     }

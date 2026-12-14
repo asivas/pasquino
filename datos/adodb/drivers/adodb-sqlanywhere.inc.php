@@ -56,7 +56,9 @@ if (!defined('ADODB_SYBASE_SQLANYWHERE')){
   	var $databaseType = "sqlanywhere";
 	var $hasInsertID = true;
 
-	function ADODB_sqlanywhere()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_sqlanywhere(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->ADODB_odbc();
 	}
@@ -156,7 +158,9 @@ if (!defined('ADODB_SYBASE_SQLANYWHERE')){
 
   var $databaseType = "sqlanywhere";
 
- function ADORecordSet_sqlanywhere($id,$mode=false)
+ /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+ function ADORecordSet_sqlanywhere(...$args) { return self::__construct(...$args); }
+ function __construct($id,$mode=false)
  {
   $this->ADORecordSet_odbc($id,$mode);
  }

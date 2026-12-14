@@ -66,7 +66,9 @@ class xajaxScriptPlugin extends xajaxRequestPlugin
 		GET data (parameters passed on the request URI) and store them
 		for later use.
 	*/
-	function xajaxScriptPlugin()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxScriptPlugin(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 		$this->sRequestURI = '';
 		$this->bDeferScriptGeneration = false;
@@ -240,7 +242,7 @@ class xajaxScriptPlugin extends xajaxRequestPlugin
 				if ('style' == $this->sRequest)
 					$sType = 'text/css';
 					
-				$objResponse =& new xajaxCustomResponse($sType);
+				$objResponse = new xajaxCustomResponse($sType);
 				
 				foreach ($aSections as $sSection)
 					$objResponse->append($sSection . "\n");

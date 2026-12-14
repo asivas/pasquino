@@ -86,7 +86,9 @@ class ADODB_pdo extends ADOConnection {
 	var $dsnType = '';
 	var $stmt = false;
 
-	function ADODB_pdo()
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADODB_pdo(...$args) { return self::__construct(...$args); }
+	function __construct()
 	{
 	}
 
@@ -455,7 +457,9 @@ class ADOPDOStatement {
 	var $_stmt;
 	var $_connectionID;
 
-	function ADOPDOStatement($stmt,$connection)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADOPDOStatement(...$args) { return self::__construct(...$args); }
+	function __construct($stmt,$connection)
 	{
 		$this->_stmt = $stmt;
 		$this->_connectionID = $connection;
@@ -514,7 +518,9 @@ class ADORecordSet_pdo extends ADORecordSet {
 	var $databaseType = "pdo";
 	var $dataProvider = "pdo";
 
-	function ADORecordSet_pdo($id,$mode=false)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function ADORecordSet_pdo(...$args) { return self::__construct(...$args); }
+	function __construct($id,$mode=false)
 	{
 		if ($mode === false) {
 			global $ADODB_FETCH_MODE;

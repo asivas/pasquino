@@ -94,7 +94,9 @@ class xajaxRequest
 		
 		sName - (string):  The name of this request.
 	*/
-	function xajaxRequest($sName)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxRequest(...$args) { return self::__construct(...$args); }
+	function __construct($sName)
 	{
 		$this->aParameters = array();
 		$this->sQuoteCharacter = '"';
@@ -312,7 +314,9 @@ class xajaxCustomRequest extends xajaxRequest
 		aVariables - (associative array, optional):  An array of variable name, 
 			value pairs that will be passed to <xajaxCustomRequest->setVariable>
 	*/
-	function xajaxCustomRequest($sScript)
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function xajaxCustomRequest(...$args) { return self::__construct(...$args); }
+	function __construct($sScript)
 	{
 		$this->aVariables = array();
 		$this->sScript = $sScript;
