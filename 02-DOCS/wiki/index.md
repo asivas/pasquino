@@ -1,0 +1,8 @@
+# Pasquino 3 sobre PHP 8 — documentación de trabajo
+
+- [Estado](estado.md): qué está hecho, qué sigue y con qué evidencia.
+- [Imagen 3.0](imagen-3.0.md): construcción completa y fallas encontradas.
+- [Cola de decisiones](cola-de-decisiones.md): lo que esperan Lucas o Nahuel.
+- [Constitución](sdd/constitution.md): principios del proyecto, en borrador.
+
+Las reglas de trabajo están en [`CLAUDE.md`](../../CLAUDE.md).

@@ -6,3 +6,10 @@
 .project
 Dockerfile
 docker/README.md
+.claude
+.rsc
+.rsc.json
+.worktrees
+01-TOOLS
+02-DOCS
+CLAUDE.md
