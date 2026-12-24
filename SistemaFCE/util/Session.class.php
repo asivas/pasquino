@@ -13,11 +13,14 @@ class Session extends ssHandler{
 	 */
 	protected $sessionAuthClassName='pQn_AUTH_NAME';
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Session() */
+    function Session(...$args) { self::__construct(...$args); }
+
     function __construct($sessName = null) {
         if(!isset($sessName)) $sessName =Configuracion::getAppName();
     	$this->sessionName =  $sessName;
         $authsConfig = Configuracion::getAuths();
-        if(count($authsConfig->auth)==0)
+        if(!isset($authsConfig->auth) || count($authsConfig->auth)==0)
         	$this->addAuth(new EcontrolAuth());
         else
         {

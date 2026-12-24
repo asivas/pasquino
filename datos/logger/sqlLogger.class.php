@@ -35,6 +35,9 @@ class sqlLogger extends logger {
     
     var $modulo; 
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::sqlLogger() */
+    function sqlLogger(...$args) { self::__construct(...$args); }
+
     /**
      * asigna las variables de instancia segun el valor del parametro $mode
      * @param string $mode puede ser 'db' o 'file' determina que tipo de log se utilizará

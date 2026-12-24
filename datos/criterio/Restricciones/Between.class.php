@@ -5,6 +5,9 @@ class Between extends Restriccion {
     
     private $valor2;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Between() */
+    function Between(...$args) { self::__construct(...$args); }
+
     function __construct($nombreProp,$valor1,$valor2=null) {
         $this->propiedad = $nombreProp;
         $this->valor     = $valor1;

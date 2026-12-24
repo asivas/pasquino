@@ -8,7 +8,28 @@ function pdfPlano($s) { $o = array(); preg_match_all('/stream\r?\n(.*?)\r?\nends
 function archivos($d) { $o = array(); foreach (glob("$d/*") as $f) $o[preg_replace('/\d{4}-\d\d-\d\d \d\d;\d\d;\d\d/', 'FECHA', basename($f))] = preg_replace('/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ/', 'HORA', file_get_contents($f)); return $o; }
 function herencia() { $d = dao(); $db = $d->getDb(); $db->Execute('CREATE TEMPORARY TABLE cara (id INT PRIMARY KEY, marca VARCHAR(20), cuotas INT) CHARSET=utf8'); $db->Execute("INSERT INTO cara VALUES(2,'ñ',3),(4,'z',0)"); require_once 'DaoCara.class.php'; return new DaoCara(); }
 function lc($r) { $o = array(); foreach (is_array($r) ? $r : array($r) as $e) $o[] = $e ? array(get_class($e), $e->getId(), $e->getNombre(), $e->getCantidad(), $e->getMarca(), $e->getCuotas()) : $e; return $o; }
+/** Clases de una aplicación que llaman al constructor del framework por su nombre viejo, parent::Clase(). Estado con que quedan. */
+function porNombreViejo($clases) {
+    $o = array(); $t = sys_get_temp_dir() . '/v' . getmypid();
+    foreach ($clases as $c => $x) {
+        require_once $x[0]; eval("class Mi$c extends $c { function __construct(\$a) { call_user_func_array(array(\$this, 'parent::$c'), \$a); } }");
+        $n = "Mi$c"; $e = (array)new $n($x[1]); ksort($e); // PHP 8.1 cambió el orden de las propiedades heredadas
+        $o[$c] = preg_replace('/#\d+/', '#N', str_replace(array($t, "\0"), array('TMP', ' '), print_r($e, true)));
+    }
+    return $o;
+}
 $r = array(
+    'constructor-viejo' => function () { $d = 'datos/criterio/Restricciones/'; $v = array(); foreach (array('Eq', 'Ne', 'Gt', 'Ge', 'Lt', 'Le', 'Like', 'EqProperty', 'NeProperty', 'GtProperty', 'GeProperty', 'LtProperty', 'LeProperty') as $c) $v[$c] = array("$d$c.class.php", array('nombre', "o'hara"));
+        $v['In'] = array($d . 'In.class.php', array('id', array(1, 2))); $v['Between'] = array($d . 'Between.class.php', array('id', 1, 3)); foreach (array('IsNull', 'IsNotNull', 'IsEmpty', 'IsNotEmpty') as $c) $v[$c] = array("$d$c.class.php", array('nota'));
+        dao(); $v['AllEq'] = array($d . 'AllEq.class.php', array(array('a' => 1, 'b' => 'x'))); $v['Not'] = array($d . 'Not.class.php', array(Restricciones::eq('id', 1)));
+        $v['Criterio'] = array('datos/criterio/Criterio.class.php', array()); $v['Conjuncion'] = array('datos/criterio/Conjuncion.class.php', array(Restricciones::eq('id', 1), Restricciones::isNull('nota'))); $v['Disjuncion'] = array('datos/criterio/Disjuncion.class.php', array(Restricciones::eq('id', 1), Restricciones::isNull('nota')));
+        $v['mysqlQueryBuilder'] = array('datos/sqlQueryBuilder/mysqlQueryBuilder.class.php', array()); $v['textfileLogger'] = array('datos/logger/textfileLogger.class.php', array(sys_get_temp_dir() . '/v' . getmypid(), 'caja'));
+        $v['excelReportWriter'] = array('datos/reporte/excelReportWriter.class.php', array('/tmp', 'r.xls')); $v['ExcelWriter'] = array('formato/xls/excelWriter.class.php', array());
+        return porNombreViejo($v); },
+    'constructor-viejo-dao' => function () { dao(); eval('class DaoCosaVieja extends DaoCosa { function __construct() { parent::DaoBase(); } }'); $d = new DaoCosaVieja(); return $d->count(); },
+    'sesion-salir-con-registro' => function () { require_once 'datos/ssHandler/ssHandler.class.php'; eval('class SalirAuth { function __call($m, $a) { return true; } } class SalirLog { public $l = array(); function log($m, $t) { $this->l[] = array(preg_replace("/^[-0-9: ]+/", "", utf8_encode($m)), $t); } } class MiSs extends ssHandler { function __construct() {} function IsLoged() { return true; } }');
+        session_start(); $s = new MiSs(); $s->auth = new SalirAuth(); $s->logobj = new SalirLog(); $s->usr_label = 'u'; $_SESSION['u'] = 'ana'; $s->LogOut(); return array($s->logobj->l, $_SESSION); },
+    'sesion-sin-auths' => function () { require_once 'SistemaFCE/util/Session.class.php'; $s = new Session('una'); $p = new ReflectionProperty('Session', 'auths'); $p->setAccessible(true); $o = array(); foreach ($p->getValue($s) as $k => $a) $o[] = get_class($a); return array($s->sessionName, $o); },
     'logger-sql' => function () { $db = dao()->getDb(); $db->Execute('CREATE TEMPORARY TABLE log (msg VARCHAR(50), fecha VARCHAR(30), tipo VARCHAR(10), modulo VARCHAR(20)) CHARSET=utf8'); require_once 'datos/logger/sqlLogger.class.php';
         $l = new sqlLogger($db, null, 'caja'); $l->log("o'hara ñ", LOG_ERROR); $l->setModulo('otro'); $l->log('', 0); $l->log(null, null); $x = new sqlLogger($db, 'noexiste'); $x->log('z', 1); return $db->GetArray('SELECT msg, tipo, modulo, fecha IS NULL OR fecha<>\'\' FROM log'); },
     'logger-texto' => function () { require_once 'datos/logger/textfileLogger.class.php'; $f = tempnam(sys_get_temp_dir(), 'l'); $l = new textfileLogger($f, 'caja'); $l->log('uno ñ', LOG_WARNING); $l->log(null, null); $l->setModulo('b'); $l->log("dos\ntres", 'x'); $o = file_get_contents($f); unlink($f); return $o; },

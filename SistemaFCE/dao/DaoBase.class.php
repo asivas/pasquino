@@ -57,6 +57,9 @@ abstract class DaoBase {
      */
     protected $parametrizedFindBy = false; //está por defecto en false por compatibilidad historica TODO: hacer una revisión general de pasquino y definir fecha de cambio a true
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::DaoBase() */
+    function DaoBase(...$args) { self::__construct(...$args); }
+
     /**
      * Constructor de DaoBase
      */

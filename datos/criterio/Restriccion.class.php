@@ -23,6 +23,9 @@ class Restriccion{
     	return $this->valor;
     }
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Restriccion() */
+    function Restriccion(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad,$valor) {
         $this->propiedad = $nombrePropiedad;
         $this->valor = $valor;   

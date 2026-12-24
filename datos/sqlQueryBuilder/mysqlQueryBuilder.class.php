@@ -12,6 +12,9 @@ class mysqlQueryBuilder{
 	var $limitStart;
 	var $limitCount;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::mysqlQueryBuilder() */
+    function mysqlQueryBuilder(...$args) { self::__construct(...$args); }
+
     function __construct()
     {
         //pongo select como acción por defecto

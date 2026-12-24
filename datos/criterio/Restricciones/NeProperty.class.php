@@ -3,6 +3,9 @@ require_once('Ne.class.php');
 
 class NeProperty extends Ne {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::NeProperty() */
+    function NeProperty(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad1,$nombrePropiedad2) {
         parent::__construct($nombrePropiedad1,$nombrePropiedad2);
     }

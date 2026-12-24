@@ -3,6 +3,9 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class In extends Restriccion {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::In() */
+    function In(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad,$valores) {
         parent::__construct($nombrePropiedad,$valores);
     }

@@ -37,6 +37,14 @@ function smarty_compat($funcion)
     } elseif ($f === 'number_format') {
         // '2026-12-24' o '1.5x' se tomaban por el número del principio; 'abc' y '' daban null
         if (isset($a[0]) && is_string($a[0]) && !is_numeric($a[0]) && preg_match('/^\s*[-+]?(\d|\.\d)/', $a[0])) $a[0] = (float)$a[0];
+    } elseif (in_array($f, array('date', 'gmdate', 'strftime', 'gmstrftime', 'idate', 'getdate', 'localtime'))) {
+        // Hasta PHP 7 null era 0 (1970) y '2026-07-16' se tomaba por 2026; desde PHP 8 null es la hora actual y lo otro, un error
+        $i = $f === 'getdate' || $f === 'localtime' ? 0 : 1;
+        if (array_key_exists($i, $a)) {
+            if ($a[$i] === null) $a[$i] = 0;
+            elseif (is_string($a[$i]) && !is_numeric($a[$i]) && preg_match('/^\s*[-+]?\d/', $a[$i])) $a[$i] = (int)$a[$i];
+            elseif (is_string($a[$i]) && !is_numeric($a[$i])) return false;
+        }
     }
     try {
         return call_user_func_array($f, $a);

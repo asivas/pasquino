@@ -54,6 +54,9 @@ class PDFReportWriter extends reportWriter
     var $fontHeightNormal;
     var $fontHeightBig;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::PDFReportWriter() */
+    function PDFReportWriter(...$args) { self::__construct(...$args); }
+
     /**
      * Crea un nuevo objeto excelReportWriter y seteando las variables e inicializando
      * el excelWriter

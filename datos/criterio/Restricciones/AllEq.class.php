@@ -5,6 +5,9 @@ class AllEq extends Restriccion {
     
     private $_nombresValores;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::AllEq() */
+    function AllEq(...$args) { self::__construct(...$args); }
+
     function __construct($nombresValoresPropiedades) {
        $this->_nombresValores = $nombresValoresPropiedades;
        $this->operador = "=";

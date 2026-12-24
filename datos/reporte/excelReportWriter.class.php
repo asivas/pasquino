@@ -37,6 +37,9 @@ class excelReportWriter extends reportWriter
     var $excellWriter;
     var $fileNamesList;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::excelReportWriter() */
+    function excelReportWriter(...$args) { self::__construct(...$args); }
+
     /**
      * Crea un nuevo objeto excelReportWriter y seteando las variables e inicializando
      * el excelWriter

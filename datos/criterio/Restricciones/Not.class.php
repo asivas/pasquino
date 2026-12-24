@@ -6,6 +6,9 @@ class Not extends Restriccion {
     
     private $_restriccion;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Not() */
+    function Not(...$args) { self::__construct(...$args); }
+
     function __construct($restriccion) {
         $this->_restriccion = $restriccion; 
     }

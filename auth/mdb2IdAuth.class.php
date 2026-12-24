@@ -14,6 +14,9 @@ abstract class Mdb2IdAuth extends Auth{
 
     static private $userId;
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Mdb2IdAuth() */
+    function Mdb2IdAuth(...$args) { self::__construct(...$args); }
+
     function __construct($loginFunction = "", $showLogin = false, $options=null) {
         
         if(empty($this->userTable))

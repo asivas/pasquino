@@ -3,6 +3,9 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class IsNotNull extends Restriccion {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::IsNotNull() */
+    function IsNotNull(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad) {
         parent::__construct($nombrePropiedad,null);
         $this->operador = "IS NOT NULL";

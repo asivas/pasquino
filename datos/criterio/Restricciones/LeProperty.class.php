@@ -3,6 +3,9 @@ require_once 'Le.class.php';
 
 class LeProperty extends Le{
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::LeProperty() */
+    function LeProperty(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad1,$nombrePropiedad2) {
         parent::__construct($nombrePropiedad1,$nombrePropiedad2);
     }

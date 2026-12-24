@@ -231,7 +231,7 @@ abstract class BaseAdminMod extends BaseMod {
 	protected function getPageOffset($req) {
 		if(isset($req['pag'])) {
 			$limit = $this->getPaginationLimitCount($req);
-			return $limit * ($req['pag']-1);
+			return $limit * ((int)$req['pag']-1);
 		}
 		return null;
 	}
