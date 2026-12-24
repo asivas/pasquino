@@ -16,8 +16,11 @@ Actualizado 2026-12-24.
   - [x] Código de apoyo: REST por HTTP, mail, loggers, reportes, armador de SQL y entidades con `extiende`. Se cortaban en
     PHP 8: alta, modificación y consulta de un id inexistente por REST; baja sin id; exportar a Excel una lista vacía.
 
-Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `data-source`, bases que no sean MySQL y
-la aplicación LiClinica completa corriendo sobre esta versión.
+Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `data-source` y bases que no sean MySQL.
+
+- [x] LiClinica completa en 8.3: [funciona, con cambios en su código](liclinica-php8.md). El comparador suma 7 casos: 191 en total,
+  153 iguales y 38 declaradas, en 8.3 y 8.4.
+- [ ] Que LiClinica adopte esos cambios y la imagen nueva.
 
 Las etapas 1 y 2 están [verificadas](sdd/verifications/pasquino-3-php8-2026-12-24.md). **Todavía no es para producción:** falta probar
 cada aplicación sobre esta versión y resolver la [cola de decisiones](cola-de-decisiones.md).

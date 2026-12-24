@@ -6,6 +6,7 @@
 - [ADOdb](adodb.md): versión, cambios propios y cómo actualizarlo.
 - [Smarty](smarty.md): versiones, cambios propios y qué se probó con las plantillas de LiClinica.
 - [Planillas](excel.md): PhpSpreadsheet por debajo de la API de PHPExcel.
+- [LiClinica completa](liclinica-php8.md): resultado sobre 8.3 y qué tiene que cambiar una aplicación.
 - [Cola de decisiones](cola-de-decisiones.md): lo que esperan Lucas o Nahuel.
 - [Verificación de cierre](sdd/verifications/pasquino-3-php8-2026-12-24.md): criterios, lo no probado y cómo volver atrás.
 - [Constitución](sdd/constitution.md): principios del proyecto, en borrador.
