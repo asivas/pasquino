@@ -5,7 +5,7 @@ class Between extends Restriccion {
     
     private $valor2;
     
-    function __construct($nombreProp,$valor1,$valor2) {
+    function __construct($nombreProp,$valor1,$valor2=null) {
         $this->propiedad = $nombreProp;
         $this->valor     = $valor1;
         $this->valor2    = $valor2;
