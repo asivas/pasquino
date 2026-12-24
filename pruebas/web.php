@@ -36,6 +36,6 @@ function planilla($f) {
     foreach ($x->si as $i) $s[] = isset($i->t) ? (string)$i->t : implode('', array_map('strval', $i->xpath('.//*[local-name()="t"]')));
     $h = simplexml_load_string($z->getFromName('xl/worksheets/sheet1.xml')); $st = simplexml_load_string($z->getFromName('xl/styles.xml')); $r = array();
     foreach ($h->sheetData->row as $fila) foreach ($fila->c as $c) { $xf = $st->cellXfs->xf[(int)$c['s']]; $b = $st->fonts->font[(int)$xf['fontId']]->b; $neg = isset($b[0]) && !in_array((string)$b['val'], array('0', 'false'), true);
-        if (isset($c->v)) $r[(string)$c['r']] = array((string)$c['t'], (string)$c['t'] == 's' ? $s[(int)$c->v] : (string)$c->v, $neg); }
+        if (isset($c->v)) $r[(string)$c['r']] = array((string)$c['t'], (string)$c['t'] == 's' ? $s[(int)$c->v] : (is_numeric((string)$c->v) ? (string)(float)$c->v : (string)$c->v), $neg); }
     $w = simplexml_load_string($z->getFromName('xl/workbook.xml')); return array((string)$w->sheets->sheet[0]['name'], $r);
 }
