@@ -58,7 +58,8 @@ propósito para ver que se detecta y sacarlo, correr todo, commitear y anotar en
 | `SistemaFCE/` | Núcleo: `dao/DaoBase`, `entidad/`, `modulo/` (`BaseMod`, `RESTMod`, formularios), `util/` (`Configuracion`, `Session`, `DbUpdaterBase`) |
 | `datos/criterio/` | `Criterio` y `Restricciones`: arman el `WHERE` |
 | `datos/logger`, `datos/debug`, `datos/ssHandler`, `datos/sqlQueryBuilder`, `datos/reporte`, `auth/` | Código propio de apoyo |
-| `datos/adodb` (5.22.12), `visual/smarty`, `visual/smarty3` (3.1.4), `visual/xajax`, `formato/xls` (PHPExcel), `formato/dompdf` | Librerías de terceros incluidas |
+| `visual/smarty_compat.php` | Propio: en las plantillas, las funciones de PHP y los índices toleran lo mismo que en 5.6 |
+| `datos/adodb` (5.22.12), `visual/smarty` (2.6.33), `visual/smarty3` (3.1.48), `visual/xajax`, `formato/xls` (PHPExcel), `formato/dompdf` | Librerías de terceros incluidas |
 | `docker/php/` | `patch-pear-php8.php` adapta PEAR al construir; `pasquino-prepend.php` corre antes de cada script |
 
 ## Para no llevarse sorpresas
