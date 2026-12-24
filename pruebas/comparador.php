@@ -11,7 +11,7 @@ $leer = function ($d) {
 function normalizar($s)
 {
     if (strpos($s, 'Input Array does not match')) $s = str_replace('&#039;', "'", $s);
-    $s = preg_replace(['/qf_[0-9a-f]{6}/', '/(MAX_FILE_SIZE\\\\?" type=\\\\?"hidden\\\\?" value=\\\\?")\d+/', '/\bline \d+/', '/ Call Stack: .*?(?= \[cod )/s'], ['qf_X', '$1N', 'line N', ''], $s);
+    $s = preg_replace(['/qf_[0-9a-f]{6}/', '~/tmp/t\d+\.tpl~', '/(MAX_FILE_SIZE\\\\?" type=\\\\?"hidden\\\\?" value=\\\\?")\d+/', '/\bline \d+/', '/ Call Stack: .*?(?= \[cod )/s'], ['qf_X', '/tmp/t.tpl', '$1N', 'line N', ''], $s);
     return trim($s);
 }
 $a = $leer($argv[1]); $b = $leer($argv[2]); $mal = $ok = $decl = 0;

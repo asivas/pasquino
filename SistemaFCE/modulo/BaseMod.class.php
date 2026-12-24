@@ -1214,8 +1214,8 @@ class BaseMod implements PropertiesManager {
 			$sv = $this->smarty->_version;
 		else
 		{
-			$tmp = explode(" ",Smarty::SMARTY_VERSION);
-			$sv = $tmp[1];
+			preg_match('/\d.*/',Smarty::SMARTY_VERSION,$tmp); // "Smarty 3.1.4" o "3.1.48"
+			$sv = $tmp[0];
 		}
 		if($sv[0]>2)
 			$this->smarty->display('string:<status msg="{$msg}" status="{$status}" {foreach from=$otros key=k item=valor} {$k}="{$valor}" {/foreach}></status>');
