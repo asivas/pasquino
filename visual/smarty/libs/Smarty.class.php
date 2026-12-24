@@ -565,7 +565,9 @@ class Smarty
     /**
      * The class constructor.
      */
-    function Smarty()
+    /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+    function Smarty(...$args) { return self::__construct(...$args); }
+    function __construct()
     {
       $this->assign('SCRIPT_NAME', isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME']
                     : @$GLOBALS['HTTP_SERVER_VARS']['SCRIPT_NAME']);

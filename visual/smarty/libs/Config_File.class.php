@@ -69,7 +69,9 @@ class Config_File {
      *
      * @param string $config_path (optional) path to the config files
      */
-    function Config_File($config_path = NULL)
+    /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+    function Config_File(...$args) { return self::__construct(...$args); }
+    function __construct($config_path = NULL)
     {
         if (isset($config_path))
             $this->set_path($config_path);
