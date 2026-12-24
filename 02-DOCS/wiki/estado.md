@@ -3,10 +3,10 @@
 Actualizado 2026-12-24.
 
 - [x] Etapa 0: rama, reglas, herramienta local, imagen construida en 8.3 y 8.4, primera comparación.
-- [x] Etapa 1: comparador en `pruebas/`, con 183 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
-  PDF, Excel y una aplicación mínima que entra, lista, guarda y exporta. 8.3 y 8.4: 146 iguales y 37 declaradas
+- [x] Etapa 1: comparador en `pruebas/`, con 184 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
+  PDF, Excel y una aplicación mínima que entra, lista, guarda y exporta. 8.3 y 8.4: 146 iguales y 38 declaradas
   (21 son la inyección SQL).
-- [ ] Etapa 2: correcciones.
+- [x] Etapa 2: correcciones.
   - [x] Diferencias encontradas por el comparador: PEAR, Smarty, xajax, dompdf (encimaba los párrafos), logs.
   - [x] ADOdb: toda página con usuario logueado se cortaba en PHP 8 al cerrar dos veces la conexión.
   - [x] [Inyección SQL](inyeccion-sql.md) en `Criterio`, `DaoBase` y el orden de los listados.
@@ -19,5 +19,6 @@ Actualizado 2026-12-24.
 Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `data-source`, bases que no sean MySQL y
 la aplicación LiClinica completa corriendo sobre esta versión.
 
-Pasquino 3 **no está listo** para PHP 8: ver [imagen-3.0.md](imagen-3.0.md).
+Las etapas 1 y 2 están [verificadas](sdd/verifications/pasquino-3-php8-2026-12-24.md). **Todavía no es para producción:** falta probar
+cada aplicación sobre esta versión y resolver la [cola de decisiones](cola-de-decisiones.md).
 Lucas no tiene otro trabajo en curso (confirmado por Nahuel el 2026-12-24).

@@ -14,7 +14,8 @@ nada:** siguen con `require_once 'formato/xls/PHPExcel.php'` y las clases `PHPEx
 
 Llevan la marca `PASQUINO`. Sin ellos las planillas cambiarían sin dar error:
 
-- Las columnas de `*ByColumnAndRow` y las claves al recorrer una fila van desde 0.
+- Las columnas por número (`*ByColumnAndRow`, `getColumnDimensionByColumn`, `insertNewColumnBeforeByIndex`,
+  `removeColumnByIndex`) y las claves al recorrer una fila van desde 0. Los usos internos siguen desde 1.
 - `'00123'` se guarda como número y `'1e5'` como texto.
 - `FORMAT_CURRENCY_USD_SIMPLE` y otras nueve constantes conservan su valor; la nueva sacaba los centavos.
 - `toArray` devuelve los números como números. Los formatos de moneda no agregan un espacio al final.
@@ -24,7 +25,7 @@ Llevan la marca `PASQUINO`. Sin ellos las planillas cambiarían sin dar error:
 
 ## Qué se probó
 
-`pruebas/comparar 8.3 excel`: 18 casos copiados del uso real en LiClinica (honorarios, liquidación, estadísticas,
+`pruebas/comparar 8.3 excel`: 19 casos copiados del uso real en LiClinica (honorarios, liquidación, estadísticas,
 importar precios en `.xls` y `.xlsx`). El `.xlsx` se revisa por su XML, no con la librería que lo escribió. Con 4000 filas
 tarda 1,2 s contra 4,9 s en 5.6, y usa 49 MB contra 67.
 

@@ -1,5 +1,7 @@
 # Imagen 3.0: construcción y primera comparación
 
+> Foto del punto de partida. Lo que falla acá ya está corregido: ver [estado](estado.md).
+
 Fecha: 2026-12-24. Base: `ad75d59c`. Referencia: `origin/devel` (`0ccc4421`) en PHP 5.6.
 
 ## Construcción
