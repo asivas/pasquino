@@ -3,12 +3,13 @@
 Actualizado 2026-12-24.
 
 - [x] Etapa 0: rama, reglas, herramienta local, imagen construida en 8.3 y 8.4, primera comparación.
-- [x] Etapa 1: comparador en `pruebas/`, con 80 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
-  PDF, Excel y una aplicación mínima que entra, lista, guarda y exporta. 8.3 y 8.4: 78 iguales y 2 declaradas.
+- [x] Etapa 1: comparador en `pruebas/`, con 102 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
+  PDF, Excel y una aplicación mínima que entra, lista, guarda y exporta. 8.3 y 8.4: 79 iguales y 23 declaradas
+  (21 son la inyección SQL).
 - [ ] Etapa 2: correcciones.
   - [x] Diferencias encontradas por el comparador: PEAR, Smarty, xajax, dompdf (encimaba los párrafos), logs.
   - [x] ADOdb: toda página con usuario logueado se cortaba en PHP 8 al cerrar dos veces la conexión.
-  - [ ] Inyección SQL en `Criterio` y `DaoBase`.
+  - [x] [Inyección SQL](inyeccion-sql.md) en `Criterio`, `DaoBase` y el orden de los listados.
   - [ ] ADOdb 5.22, Smarty, PHPExcel a PhpSpreadsheet.
 
 Sin cubrir todavía: `EmailsMod`, `sqlLogger`, `mysqlQueryBuilder`, `PDFReportWriter`, `excelReportWriter`,

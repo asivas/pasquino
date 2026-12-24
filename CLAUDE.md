@@ -63,10 +63,9 @@ propósito para ver que se detecta y sacarlo, correr todo, commitear y anotar en
 
 ## Para no llevarse sorpresas
 
-- **Inyección SQL:** `findBy` pide SQL parametrizado, pero `getFindBySql` se lo pasa a `getSql()`, que no
-  tiene ese parámetro y lo descarta. Sin `baseFindBySQL`, los valores van entre comillas sin escapar. `In`
-  va siempre inline, también con `baseFindBySQL`; `count`, `deleteBy` y `deletePorId` tampoco parametrizan
-  por su cuenta. Un `?` en un valor rompe la consulta, porque ADOdb lo cuenta como parámetro.
+- **Inyección SQL:** los valores se escapan en `Restriccion::literal()`. Una `Restriccion` nueva que arme SQL tiene
+  que usarla. `Restricciones::in` con un texto lo toma como SQL (subconsulta); con un arreglo, escapa.
+  Detalle en [`inyeccion-sql.md`](02-DOCS/wiki/inyeccion-sql.md).
 - `DaoBase` hace `die()` con el error y el SQL completo si una consulta falla: en una prueba corta el proceso.
 - `Entidad::$relacCache` y las conexiones de `DaoBase` son estáticas: cada caso tiene que simular un
   request nuevo.
