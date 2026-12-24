@@ -26,6 +26,17 @@ if (! defined("_ADODB_MYSQLI_LAYER")) {
  // disable adodb extension - currently incompatible.
  global $ADODB_EXTENSION; $ADODB_EXTENSION = false;
 
+/**
+ * Llama a una función de mysqli solo si la conexión o el resultado siguen abiertos. Hasta PHP 7 pasarle false
+ * (conexión cerrada, consulta fallida) daba un aviso y null; desde PHP 8 corta el proceso, incluso con @.
+ */
+function adodb_mysqli($funcion, $recurso)
+{
+	if (!is_object($recurso)) return null;
+	$args = func_get_args();
+	return @call_user_func_array($funcion, array_slice($args, 1));
+}
+
 class ADODB_mysqli extends ADOConnection {
 	var $databaseType = 'mysqli';
 	var $dataProvider = 'mysql';
@@ -179,7 +190,7 @@ class ADODB_mysqli extends ADOConnection {
 		$this->transCnt += 1;
 
 		//$this->Execute('SET AUTOCOMMIT=0');
-		mysqli_autocommit($this->_connectionID, false);
+		adodb_mysqli('mysqli_autocommit', $this->_connectionID, false);
 		$this->Execute('BEGIN');
 		return true;
 	}
@@ -193,7 +204,7 @@ class ADODB_mysqli extends ADOConnection {
 		$this->Execute('COMMIT');
 
 		//$this->Execute('SET AUTOCOMMIT=1');
-		mysqli_autocommit($this->_connectionID, true);
+		adodb_mysqli('mysqli_autocommit', $this->_connectionID, true);
 		return true;
 	}
 
@@ -203,7 +214,7 @@ class ADODB_mysqli extends ADOConnection {
 		if ($this->transCnt) $this->transCnt -= 1;
 		$this->Execute('ROLLBACK');
 		//$this->Execute('SET AUTOCOMMIT=1');
-		mysqli_autocommit($this->_connectionID, true);
+		adodb_mysqli('mysqli_autocommit', $this->_connectionID, true);
 		return true;
 	}
 
@@ -230,7 +241,7 @@ class ADODB_mysqli extends ADOConnection {
 		if (is_null($s)) return 'NULL';
 		if (!$magic_quotes) {
 	    	if (PHP_VERSION >= 5)
-	      		return "'" . mysqli_real_escape_string($this->_connectionID, $s) . "'";
+	      		return "'" . adodb_mysqli('mysqli_real_escape_string', $this->_connectionID, $s) . "'";
 
 		if ($this->replaceQuote[0] == '\\')
 			$s = adodb_str_replace(array('\\',"\0"),array('\\\\',"\\\0"),$s);
@@ -243,7 +254,7 @@ class ADODB_mysqli extends ADOConnection {
 
 	function _insertid()
 	{
-	  $result = @mysqli_insert_id($this->_connectionID);
+	  $result = adodb_mysqli('mysqli_insert_id', $this->_connectionID);
 	  if ($result == -1){
 	      if ($this->debug) ADOConnection::outp("mysqli_insert_id() failed : "  . $this->ErrorMsg());
 	  }
@@ -253,7 +264,7 @@ class ADODB_mysqli extends ADOConnection {
 	// Only works for INSERT, UPDATE and DELETE query's
 	function _affectedrows()
 	{
-	  $result =  @mysqli_affected_rows($this->_connectionID);
+	  $result =  adodb_mysqli('mysqli_affected_rows', $this->_connectionID);
 	  if ($result == -1) {
 	      if ($this->debug) ADOConnection::outp("mysqli_affected_rows() failed : "  . $this->ErrorMsg());
 	  }
@@ -296,7 +307,7 @@ class ADODB_mysqli extends ADOConnection {
 		}
 
 		if ($rs) {
-			$this->genID = mysqli_insert_id($this->_connectionID);
+			$this->genID = adodb_mysqli('mysqli_insert_id', $this->_connectionID);
 			$rs->Close();
 		} else
 			$this->genID = 0;
@@ -689,7 +700,7 @@ class ADODB_mysqli extends ADOConnection {
 		$this->databaseName = $dbName; # obsolete, retained for compat with older adodb versions
 
 	    if ($this->_connectionID) {
-        	$result = @mysqli_select_db($this->_connectionID, $dbName);
+        	$result = adodb_mysqli('mysqli_select_db', $this->_connectionID, $dbName);
 			if (!$result) {
 		    	ADOConnection::outp("Select of database " . $dbName . " failed. " . $this->ErrorMsg());
 			}
@@ -769,13 +780,13 @@ class ADODB_mysqli extends ADOConnection {
 		*/
 
 		if ($this->multiQuery) {
-			$rs = mysqli_multi_query($this->_connectionID, $sql.';');
+			$rs = adodb_mysqli('mysqli_multi_query', $this->_connectionID, $sql.';');
 			if ($rs) {
-				$rs = ($ADODB_COUNTRECS) ? @mysqli_store_result( $this->_connectionID ) : @mysqli_use_result( $this->_connectionID );
-				return $rs ? $rs : true; // mysqli_more_results( $this->_connectionID )
+				$rs = ($ADODB_COUNTRECS) ? adodb_mysqli('mysqli_store_result', $this->_connectionID ) : adodb_mysqli('mysqli_use_result', $this->_connectionID );
+				return $rs ? $rs : true; // adodb_mysqli('mysqli_more_results', $this->_connectionID )
 			}
 		} else {
-			$rs = mysqli_query($this->_connectionID, $sql, $ADODB_COUNTRECS ? MYSQLI_STORE_RESULT : MYSQLI_USE_RESULT);
+			$rs = adodb_mysqli('mysqli_query', $this->_connectionID, $sql, $ADODB_COUNTRECS ? MYSQLI_STORE_RESULT : MYSQLI_USE_RESULT);
 
 			if ($rs) return $rs;
 		}
@@ -793,7 +804,7 @@ class ADODB_mysqli extends ADOConnection {
 	    if (empty($this->_connectionID))
 	      $this->_errorMsg = @mysqli_connect_error();
 	    else
-	      $this->_errorMsg = @mysqli_error($this->_connectionID);
+	      $this->_errorMsg = adodb_mysqli('mysqli_error', $this->_connectionID);
 	    return $this->_errorMsg;
 	  }
 
@@ -803,13 +814,13 @@ class ADODB_mysqli extends ADOConnection {
 	    if (empty($this->_connectionID))
 	      return @mysqli_connect_errno();
 	    else
-	      return @mysqli_errno($this->_connectionID);
+	      return adodb_mysqli('mysqli_errno', $this->_connectionID);
 	  }
 
 	// returns true or false
 	function _close()
 	  {
-	    @mysqli_close($this->_connectionID);
+	    adodb_mysqli('mysqli_close', $this->_connectionID);
 	    $this->_connectionID = false;
 	  }
 
@@ -912,8 +923,8 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	{
 	global $ADODB_COUNTRECS;
 
-		$this->_numOfRows = $ADODB_COUNTRECS ? @mysqli_num_rows($this->_queryID) : -1;
-		$this->_numOfFields = @mysqli_num_fields($this->_queryID);
+		$this->_numOfRows = $ADODB_COUNTRECS ? adodb_mysqli('mysqli_num_rows', $this->_queryID) : -1;
+		$this->_numOfFields = adodb_mysqli('mysqli_num_fields', $this->_queryID);
 	}
 
 /*
@@ -940,9 +951,9 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	{
 		$fieldnr = $fieldOffset;
 		if ($fieldOffset != -1) {
-		  $fieldOffset = @mysqli_field_seek($this->_queryID, $fieldnr);
+		  $fieldOffset = adodb_mysqli('mysqli_field_seek', $this->_queryID, $fieldnr);
 		}
-		$o = @mysqli_fetch_field($this->_queryID);
+		$o = adodb_mysqli('mysqli_fetch_field', $this->_queryID);
 		if (!$o) return false;
 		/* Properties of an ADOFieldObject as set by MetaColumns */
 		$o->primary_key = $o->flags & MYSQLI_PRI_KEY_FLAG;
@@ -987,7 +998,7 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	  if ($row < 0)
 	    return false;
 
-	  mysqli_data_seek($this->_queryID, $row);
+	  adodb_mysqli('mysqli_data_seek', $this->_queryID, $row);
 	  $this->EOF = false;
 	  return true;
 	}
@@ -997,18 +1008,18 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	{
 	global $ADODB_COUNTRECS;
 
-		mysqli_free_result($this->_queryID);
+		adodb_mysqli('mysqli_free_result', $this->_queryID);
 		$this->_queryID = -1;
 		// Move to the next recordset, or return false if there is none. In a stored proc
 		// call, mysqli_next_result returns true for the last "recordset", but mysqli_store_result
 		// returns false. I think this is because the last "recordset" is actually just the
 		// return value of the stored proc (ie the number of rows affected).
-		if(!mysqli_next_result($this->connection->_connectionID)) {
+		if(!adodb_mysqli('mysqli_next_result', $this->connection->_connectionID)) {
 		return false;
 		}
 		// CD: There is no $this->_connectionID variable, at least in the ADO version I'm using
-		$this->_queryID = ($ADODB_COUNTRECS) ? @mysqli_store_result( $this->connection->_connectionID )
-						: @mysqli_use_result( $this->connection->_connectionID );
+		$this->_queryID = ($ADODB_COUNTRECS) ? adodb_mysqli('mysqli_store_result', $this->connection->_connectionID )
+						: adodb_mysqli('mysqli_use_result', $this->connection->_connectionID );
 		if(!$this->_queryID) {
 			return false;
 		}
@@ -1026,7 +1037,7 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	{
 		if ($this->EOF) return false;
 		$this->_currentRow++;
-		$this->fields = @mysqli_fetch_array($this->_queryID,$this->fetchMode);
+		$this->fields = is_object($this->_queryID) ? mysqli_fetch_array($this->_queryID,$this->fetchMode) : null;
 
 		if (is_array($this->fields)) return true;
 		$this->EOF = true;
@@ -1035,7 +1046,7 @@ class ADORecordSet_mysqli extends ADORecordSet{
 
 	function _fetch()
 	{
-		$this->fields = mysqli_fetch_array($this->_queryID,$this->fetchMode);
+		$this->fields = is_object($this->_queryID) ? mysqli_fetch_array($this->_queryID,$this->fetchMode) : null;
 	  	return is_array($this->fields);
 	}
 
@@ -1044,11 +1055,11 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	    //if results are attached to this pointer from Stored Proceedure calls, the next standard query will die 2014
         //only a problem with persistant connections
 
-        while(mysqli_more_results($this->connection->_connectionID)){
-           @mysqli_next_result($this->connection->_connectionID);
+        while(adodb_mysqli('mysqli_more_results', $this->connection->_connectionID)){
+           adodb_mysqli('mysqli_next_result', $this->connection->_connectionID);
         }
 
-		mysqli_free_result($this->_queryID);
+		adodb_mysqli('mysqli_free_result', $this->_queryID);
 	  	$this->_queryID = false;
 	}
 
