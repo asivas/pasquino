@@ -894,7 +894,7 @@ class clsValidator
 		}
 	}
 	
-	function &getInstance()
+	static function &getInstance()
 	{
 		static $obj;
 		if (!$obj) {
