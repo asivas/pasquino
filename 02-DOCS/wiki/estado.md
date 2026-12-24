@@ -3,9 +3,16 @@
 Actualizado 2026-12-24.
 
 - [x] Etapa 0: rama, reglas, herramienta local, imagen construida en 8.3 y 8.4, primera comparación.
-- [ ] Etapa 1: comparador versionado en el repo. Los scripts de la primera comparación están en
-  `02-DOCS/raw/comparacion-etapa0/`, solo en esta compu.
-- [ ] Etapa 2: correcciones, empezando por lo que frena a cualquier aplicación: login, formularios, Smarty y xajax.
+- [x] Etapa 1: comparador en `pruebas/`, con 80 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
+  PDF, Excel y una aplicación mínima que entra, lista, guarda y exporta. 8.3 y 8.4: 78 iguales y 2 declaradas.
+- [ ] Etapa 2: correcciones.
+  - [x] Diferencias encontradas por el comparador: PEAR, Smarty, xajax, dompdf (encimaba los párrafos), logs.
+  - [x] ADOdb: toda página con usuario logueado se cortaba en PHP 8 al cerrar dos veces la conexión.
+  - [ ] Inyección SQL en `Criterio` y `DaoBase`.
+  - [ ] ADOdb 5.22, Smarty, PHPExcel a PhpSpreadsheet.
+
+Sin cubrir todavía: `EmailsMod`, `sqlLogger`, `mysqlQueryBuilder`, `PDFReportWriter`, `excelReportWriter`,
+escrituras de `RESTMod` y entidades con `extiende`.
 
 Pasquino 3 **no está listo** para PHP 8: ver [imagen-3.0.md](imagen-3.0.md).
 Lucas no tiene otro trabajo en curso (confirmado por Nahuel el 2026-12-24).

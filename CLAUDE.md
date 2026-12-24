@@ -36,7 +36,10 @@ No hay PHP en el host: todo corre en Docker.
 - **La imagen 5.6 trae adentro un Pasquino de marzo de 2021, no `devel`.** Si no se monta `devel` encima, se
   compara contra otra versión.
 - Construir: `docker build -t pasquino3-local:8.3 .` (para 8.4, `--build-arg PHP_VERSION=8.4`).
-- El comparador y los tests todavía no existen: son la etapa 1.
+- Comparar 5.6 con 8: `pruebas/comparar [8.3|8.4] [filtro]` (~15 s). Sale con 0 solo si no hay diferencias sin
+  declarar en `pruebas/diferencias.php`. Los casos están en `pruebas/casos/`; la aplicación mínima, en `pruebas/web/`.
+- **La imagen 5.6 trae New Relic activo con el nombre de LiClinica.** Correrla siempre sin salida a internet
+  (`--network none` o una red `--internal`), si no las pruebas se mezclan con las métricas de esa cuenta.
 
 ## Cómo se trabaja cada pieza
 
