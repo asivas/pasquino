@@ -58,7 +58,7 @@ RUN set -eux; \
 RUN set -eux; \
     pear config-set preferred_state beta; \
     pear channel-update pear.php.net; \
-    pear install -a \
+    pear install -o \
         Archive_Tar Console_Getopt Structures_Graph XML_Util XML_Parser \
         HTML_Common HTML_QuickForm \
         Auth Auth_SASL \
