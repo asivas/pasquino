@@ -1520,6 +1520,7 @@ class Worksheet
      */
     public function getColumnDimensionByColumn(int $columnIndex): ColumnDimension
     {
+        ++$columnIndex; // PASQUINO: columnas desde 0, como en PHPExcel
         return $this->getColumnDimension(Coordinate::stringFromColumnIndex($columnIndex));
     }
 
@@ -2555,6 +2556,7 @@ class Worksheet
      */
     public function insertNewColumnBeforeByIndex(int $beforeColumnIndex, int $numberOfColumns = 1)
     {
+        ++$beforeColumnIndex; // PASQUINO: columnas desde 0, como en PHPExcel
         if ($beforeColumnIndex >= 1) {
             return $this->insertNewColumnBefore(Coordinate::stringFromColumnIndex($beforeColumnIndex), $numberOfColumns);
         }
@@ -2763,6 +2765,7 @@ class Worksheet
      */
     public function removeColumnByIndex(int $columnIndex, int $numColumns = 1)
     {
+        ++$columnIndex; // PASQUINO: columnas desde 0, como en PHPExcel
         if ($columnIndex >= 1) {
             return $this->removeColumn(Coordinate::stringFromColumnIndex($columnIndex), $numColumns);
         }

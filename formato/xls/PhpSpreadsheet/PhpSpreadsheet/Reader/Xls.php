@@ -3591,12 +3591,12 @@ class Xls extends BaseReader
 
                     break;
                 }
-                $this->phpSheet->getColumnDimensionByColumn($i)->setWidth($width / 256);
-                $this->phpSheet->getColumnDimensionByColumn($i)->setVisible(!$isHidden);
-                $this->phpSheet->getColumnDimensionByColumn($i)->setOutlineLevel($level);
-                $this->phpSheet->getColumnDimensionByColumn($i)->setCollapsed($isCollapsed);
+                $this->phpSheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setWidth($width / 256);
+                $this->phpSheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setVisible(!$isHidden);
+                $this->phpSheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setOutlineLevel($level);
+                $this->phpSheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setCollapsed($isCollapsed);
                 if (isset($this->mapCellXfIndex[$xfIndex])) {
-                    $this->phpSheet->getColumnDimensionByColumn($i)->setXfIndex($this->mapCellXfIndex[$xfIndex]);
+                    $this->phpSheet->getColumnDimension(Coordinate::stringFromColumnIndex($i))->setXfIndex($this->mapCellXfIndex[$xfIndex]);
                 }
             }
         }

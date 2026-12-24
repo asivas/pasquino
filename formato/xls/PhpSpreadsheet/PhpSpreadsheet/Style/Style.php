@@ -448,7 +448,7 @@ class Style extends Supervisor
             switch ($selectionType) {
                 case 'COLUMN':
                     for ($col = $rangeStartIndexes[0]; $col <= $rangeEndIndexes[0]; ++$col) {
-                        $columnDimension = $this->getActiveSheet()->getColumnDimensionByColumn($col);
+                        $columnDimension = $this->getActiveSheet()->getColumnDimension(Coordinate::stringFromColumnIndex($col));
                         $oldXfIndex = $columnDimension->getXfIndex();
                         $columnDimension->setXfIndex($newXfIndexes[$oldXfIndex]);
                     }
@@ -514,7 +514,7 @@ class Style extends Supervisor
         switch ($selectionType) {
             case 'COLUMN':
                 for ($col = $rangeStart[0]; $col <= $rangeEnd[0]; ++$col) {
-                    $oldXfIndexes[$this->getActiveSheet()->getColumnDimensionByColumn($col)->getXfIndex()] = true;
+                    $oldXfIndexes[$this->getActiveSheet()->getColumnDimension(Coordinate::stringFromColumnIndex($col))->getXfIndex()] = true;
                 }
                 foreach ($this->getActiveSheet()->getColumnIterator($columnStart, $columnEnd) as $columnIterator) {
                     $cellIterator = $columnIterator->getCellIterator();
