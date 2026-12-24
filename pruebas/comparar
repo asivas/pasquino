@@ -9,7 +9,7 @@ T=${SALIDA:-$AQUI/.tmp}; DEVEL=$T/devel-$(git -C "$RAIZ" rev-parse --short origi
 mkdir -p "$T/56-$V" "$T/$V"
 [ -d "$DEVEL" ] || { mkdir "$DEVEL"; git -C "$RAIZ" archive origin/devel | tar x -C "$DEVEL"; }
 trap 'docker rm -f $ID-db >/dev/null 2>&1 || true; docker network rm $ID >/dev/null 2>&1 || true' EXIT
-docker network create "$ID" >/dev/null
+docker network create --internal "$ID" >/dev/null # sin salida: la imagen 5.6 trae New Relic y reportaría las pruebas
 docker run -d --name $ID-db --network "$ID" --network-alias base --tmpfs /var/lib/mysql \
   -e MYSQL_ROOT_PASSWORD=prueba -e MYSQL_DATABASE=pq3 mysql:5.7.44 >/dev/null
 for _ in $(seq 60); do docker exec $ID-db mysql -h127.0.0.1 -uroot -pprueba pq3 -e 'select 1' >/dev/null 2>&1 && break; sleep 1; done
