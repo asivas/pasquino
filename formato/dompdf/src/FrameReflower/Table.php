@@ -342,16 +342,16 @@ class Table extends AbstractFrameReflower
                 }
             }
 
-            if ($max_height !== "none" && $min_height > $max_height) {
+            if ($max_height !== "none" && (float)$min_height > (float)$max_height) {
                 // Swap 'em
                 list($max_height, $min_height) = array($min_height, $max_height);
             }
 
-            if ($max_height !== "none" && $height > $max_height) {
+            if ($max_height !== "none" && (float)$height > (float)$max_height) {
                 $height = $max_height;
             }
 
-            if ($height < $min_height) {
+            if ((float)$height < (float)$min_height) {
                 $height = $min_height;
             }
         } else {

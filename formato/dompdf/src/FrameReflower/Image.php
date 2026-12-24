@@ -82,7 +82,7 @@ class Image extends AbstractFrameReflower
         //
         //special ignored unit: e.g. 10ex: e treated as exponent; x ignored; 10e completely invalid ->like auto
 
-        $width = ($style->width > 0 ? $style->width : 0);
+        $width = ((float)$style->width > 0 ? $style->width : 0);
         if (Helpers::is_percent($width)) {
             $t = 0.0;
             for ($f = $this->_frame->get_parent(); $f; $f = $f->get_parent()) {
@@ -101,7 +101,7 @@ class Image extends AbstractFrameReflower
             $width = $style->length_in_pt($width);
         }
 
-        $height = ($style->height > 0 ? $style->height : 0);
+        $height = ((float)$style->height > 0 ? $style->height : 0);
         if (Helpers::is_percent($height)) {
             $t = 0.0;
             for ($f = $this->_frame->get_parent(); $f; $f = $f->get_parent()) {

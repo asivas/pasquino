@@ -207,15 +207,15 @@ class Block extends AbstractFrameReflower
         $min_width = $style->length_in_pt($style->min_width, $cb["w"]);
         $max_width = $style->length_in_pt($style->max_width, $cb["w"]);
 
-        if ($max_width !== "none" && $min_width > $max_width) {
+        if ($max_width !== "none" && (float)$min_width > (float)$max_width) {
             list($max_width, $min_width) = array($min_width, $max_width);
         }
 
-        if ($max_width !== "none" && $width > $max_width) {
+        if ($max_width !== "none" && (float)$width > (float)$max_width) {
             extract($this->_calculate_width($max_width));
         }
 
-        if ($width < $min_width) {
+        if ((float)$width < (float)$min_width) {
             $calculate_width = $this->_calculate_width($min_width);
             $margin_left = $calculate_width['margin_left'];
             $margin_right = $calculate_width['margin_right'];
@@ -376,7 +376,7 @@ class Block extends AbstractFrameReflower
 
         } else {
             // Expand the height if overflow is visible
-            if ($height === "auto" && $content_height > $height /* && $style->overflow === "visible" */) {
+            if ($height === "auto" && $content_height > 0 /* && $style->overflow === "visible" */) {
                 $height = $content_height;
             }
 
@@ -409,16 +409,16 @@ class Block extends AbstractFrameReflower
                     }
                 }
 
-                if ($max_height !== "none" && $min_height > $max_height) {
+                if ($max_height !== "none" && (float)$min_height > (float)$max_height) {
                     // Swap 'em
                     list($max_height, $min_height) = array($min_height, $max_height);
                 }
 
-                if ($max_height !== "none" && $height > $max_height) {
+                if ($max_height !== "none" && (float)$height > (float)$max_height) {
                     $height = $max_height;
                 }
 
-                if ($height < $min_height) {
+                if ((float)$height < (float)$min_height) {
                     $height = $min_height;
                 }
             }
