@@ -5,6 +5,7 @@
 - [Inyección SQL](inyeccion-sql.md): qué se corrigió y qué cambia para las aplicaciones.
 - [ADOdb](adodb.md): versión, cambios propios y cómo actualizarlo.
 - [Smarty](smarty.md): versiones, cambios propios y qué se probó con las plantillas de LiClinica.
+- [Planillas](excel.md): PhpSpreadsheet por debajo de la API de PHPExcel.
 - [Cola de decisiones](cola-de-decisiones.md): lo que esperan Lucas o Nahuel.
 - [Constitución](sdd/constitution.md): principios del proyecto, en borrador.
 
