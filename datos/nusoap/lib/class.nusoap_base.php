@@ -222,7 +222,9 @@ class nusoap_base {
 	*
 	* @access	public
 	*/
-	function nusoap_base() {
+	/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+	function nusoap_base(...$args) { return self::__construct(...$args); }
+	function __construct() {
 		$this->debugLevel = $GLOBALS['_transient']['static']['nusoap_base']['globalDebugLevel'];
 	}
 

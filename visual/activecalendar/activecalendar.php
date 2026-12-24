@@ -147,7 +147,9 @@ PUBLIC activeCalendar() -> class constructor, does the initial date calculation
 $GMTDiff: GMT Zone for current day calculation, do not set to use local server time
 ********************************************************************************
 */
-function activeCalendar($year=false,$month=false,$day=false,$GMTDiff="none"){
+/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+function activeCalendar(...$args) { return self::__construct(...$args); }
+function __construct($year=false,$month=false,$day=false,$GMTDiff="none"){
 $this->timetoday=time();
 $this->selectedday=-2;
 $this->selectedyear=$year;

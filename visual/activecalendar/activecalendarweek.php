@@ -30,7 +30,9 @@ var $cssMonthWeek="monthweek";
 PUBLIC activeCalendarWeek() -> class constructor. Calls the main class constructor
 ********************************************************************************
 */
-function activeCalendarWeek($year=false,$month=false,$day=false,$GMTDiff="none") {
+/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+function ActiveCalendarWeek(...$args) { return self::__construct(...$args); }
+function __construct($year=false,$month=false,$day=false,$GMTDiff="none") {
 parent::activeCalendar($year, $month, $day, $GMTDiff);
 $this->GMT=$GMTDiff;
 }
