@@ -73,7 +73,7 @@ RUN set -eux; \
 COPY docker/php/patch-pear-php8.php /usr/local/bin/patch-pear-php8.php
 RUN set -eux; \
     php /usr/local/bin/patch-pear-php8.php /usr/local/lib/php Auth.php Auth HTML Net XML MDB2.php MDB2 DB.php DB Log.php Log Mail.php Mail File.php File; \
-    for f in $(find /usr/local/lib/php/Auth* /usr/local/lib/php/HTML /usr/local/lib/php/Net /usr/local/lib/php/MDB2* /usr/local/lib/php/Mail* /usr/local/lib/php/Log* -name '*.php' -not -path '*/tests/*' -not -path '*/docs/*'); do \
+    for f in $(find /usr/local/lib/php/Auth* /usr/local/lib/php/HTML /usr/local/lib/php/Net /usr/local/lib/php/MDB2* /usr/local/lib/php/Mail* /usr/local/lib/php/Log* /usr/local/lib/php/File* -name '*.php' -not -path '*/tests/*' -not -path '*/docs/*'); do \
         php -l "$f" >/dev/null; \
     done
 
