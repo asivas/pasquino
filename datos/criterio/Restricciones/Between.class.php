@@ -17,7 +17,7 @@ class Between extends Restriccion {
     {
     	$columna = $this->buscarNombreColumna($clase,$this->propiedad);
     	
-    	$sqlString = "{$columna} {$this->operador} '{$this->valor}' AND '{$this->valor2}'";    	
+    	$sqlString = "{$columna} {$this->operador} ".self::literal((string)$this->valor)." AND ".self::literal((string)$this->valor2);    	
     	if(isset($paramNameMin,$paramNameMax))
     		$sqlString = "{$columna} {$this->operador} :{$paramNameMin} AND :{$paramNameMax}";
         

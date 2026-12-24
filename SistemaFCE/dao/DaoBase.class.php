@@ -298,7 +298,7 @@ abstract class DaoBase {
                 {
                     $ds = $prop->{"data-source"};
                     $db = $this->getConexion((string)$ds['nombre']);
-                    if($rs = $db->Execute("SELECT {$prop['columna']} FROM {$ds['tabla']} WHERE {$ds['clave']} = {$elem->getId()}"))
+                    if($rs = $db->Execute("SELECT {$prop['columna']} FROM {$ds['tabla']} WHERE {$ds['clave']} = ".(is_numeric($elem->getId()) ? $elem->getId() : $db->qstr($elem->getId()))))
                     {
                         if($r = $rs->FetchRow())
                             $valor = $r[(string)$prop['columna']];
@@ -412,17 +412,14 @@ abstract class DaoBase {
      * @param string $group
      * @param string $order
      * @param mixed $limit string to limit count only array(count,offset)
+     * @param boolean $parametrized ya no se usa: los valores del Criterio van siempre escapados en el SQL
      */
     protected function getSqlFromBaseSql($baseSql, $cond=null,$group=null,$order=null,$limit=null,$parametrized=false) {
     	
-    	$paramIndex = $parametrized;
-    	if($parametrized)
-    		$paramIndex = 'a';
-    		 
     	$sql = $baseSql;
     	
     	if(is_a($cond, 'Criterio')) 
-    		$strCond = ($cond != null)?$cond->getCondicion($this->_xmlMapping['nombre'],$paramIndex):'';
+    		$strCond = $this->getCondicionSql($cond,$this->_xmlMapping['nombre']);
     	else
     		$strCond = $cond;
     	
@@ -450,26 +447,41 @@ abstract class DaoBase {
 	    	{
 	    		if(isset($limit[0]))
 	    		{
-		    		$sql .= " LIMIT {$limit[0]}";
+		    		$sql .= " LIMIT ".$this->enteroLimit($limit[0]);
 		    		if(isset($limit[1]))
-		    			$sql .= " OFFSET {$limit[1]}";
+		    			$sql .= " OFFSET ".$this->enteroLimit($limit[1]);
 	    		}
 	    		elseif(isset($limit['count']))
 	    		{
-	    			$sql .= " LIMIT {$limit['count']}";
+	    			$sql .= " LIMIT ".$this->enteroLimit($limit['count']);
 	    			if(isset($limit['offset']))
-	    				$sql .= " OFFSET {$limit['offset']}";
+	    				$sql .= " OFFSET ".$this->enteroLimit($limit['offset']);
 	    		}
 	    	}
     	}
     	
-    	if(is_a($cond, 'Criterio') && $parametrized)
-    	{
-    		foreach ($cond->getBindValues() as $k => $v) {
-    			$sql = str_replace(":{$k}", $this->getDb()->param($k), $sql);
-    		}
-    	}
     	return $sql;
+    }
+
+    /**
+     * Condición del Criterio con los valores escapados para el motor de la base de este DAO
+     */
+    private function getCondicionSql($criterio,$clase=null) {
+    	$motor = Restriccion::$motor;
+    	Restriccion::$motor = $this->_db->databaseType;
+    	try {
+    		return $criterio->getCondicion($clase);
+    	}
+    	finally {
+    		Restriccion::$motor = $motor;
+    	}
+    }
+
+    /**
+     * LIMIT y OFFSET suelen venir del request: lo que no sea un número se convierte a entero
+     */
+    private function enteroLimit($valor) {
+    	return is_numeric($valor) ? $valor : (int)$valor;
     }
     
     /**
@@ -539,15 +551,15 @@ abstract class DaoBase {
 
         $sql = "DELETE FROM {$tabla}";
 
-        if($filtro != null && $filtro->getCondicion()!='')
-            $sql .= " WHERE ".$filtro->getCondicion();
+        if($filtro != null && ($cond = $this->getCondicionSql($filtro))!='')
+            $sql .= " WHERE ".$cond;
 
          return $sql;
     }
 
 	protected function executeFindByQuery($sql,$filtro=null) {
 
-		if(isset($filtro) && is_a($filtro, 'Criterio') && $this->parametrizedFindBy!==false)
+		if(isset($filtro) && is_a($filtro, 'Criterio') && $this->parametrizedFindBy!==false && $filtro->getBindValues())
 		{
 			$stmt = $this->_db->Prepare($sql);
 			$rs = $this->_db->Execute($stmt,$filtro->getBindValues());
@@ -728,7 +740,7 @@ abstract class DaoBase {
 
 			if(empty($buf)) return true; //nada que actualizar
 
-            $where = $this->getCriterioId($elem->getId())->getCondicion();
+            $where = $this->getCondicionSql($this->getCriterioId($elem->getId()));
          }
 
         $ret = $this->_db->AutoExecute((string)$this->tableName,$buf,$mode,$where);
@@ -832,7 +844,7 @@ abstract class DaoBase {
     	$tn = "{$this->tableName}";
         if(is_a($this->_db,'ADODB_mysql') || is_a($this->_db,'ADODB_mysqli')) //ac� me aseguro por tablas con espacios en mysql
            $tn = "`{$tn}`";
-        $sql = "DELETE FROM {$tn} WHERE ".$this->getCriterioId($id)->getCondicion();
+        $sql = "DELETE FROM {$tn} WHERE ".$this->getCondicionSql($this->getCriterioId($id));
         $ret = $this->_db->Execute($sql);
         if(!$ret)
         	$this->_lastError = $this->_db->ErrorMsg() . " {$sql}";

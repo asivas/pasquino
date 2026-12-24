@@ -20,7 +20,7 @@ class AllEq extends Restriccion {
             
             $columna = $this->buscarNombreColumna($clase,$nombre);
             
-            $sql .= " {$columna} {$this->operador} '{$valor}'";
+            $sql .= " {$columna} {$this->operador} ".self::literal((string)$valor);
         }
         return $sql;
     }

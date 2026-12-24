@@ -46,11 +46,33 @@ class Restriccion{
         return $nombrePropiedad;
     }  
     
+    /**
+     * Motor de la base (databaseType de ADOdb) para la que se arma el SQL; lo indica DaoBase.
+     * Sin indicar, se usa el del data-source predeterminado.
+     */
+    public static $motor = null;
+
+    /**
+     * Escribe un valor como literal de SQL. Los textos van entre comillas y escapados: nunca pueden salir del literal.
+     * Los numeros van sin comillas, como siempre.
+     */
+    public static function literal($valor)
+    {
+        if(is_bool($valor)) return $valor ? '1' : '0';
+        if(!is_string($valor)) return $valor;
+
+        $motor = self::$motor;
+        if(!isset($motor))
+            $motor = class_exists('Configuracion',false) && Configuracion::getSystemRootDir()!=null ? Configuracion::getDBMS() : 'mysqli';
+        // solo MySQL usa la barra como escape; '' vale en todos los motores
+        if(stripos($motor,'mysql')!==false)
+            $valor = str_replace('\\','\\\\',$valor);
+        return "'".str_replace("'","''",$valor)."'";
+    }
+
     function toSqlString($clase=null,$paramName=null)
     {
-        $val = $this->valor;
-        if(is_string($this->valor))
-            $val = "'{$this->valor}'";
+        $val = self::literal($this->valor);
 
         $columna = $this->buscarNombreColumna($clase,$this->propiedad); 
     	if(strpos($columna,' ')!==false && $columna!=$this->propiedad)
