@@ -112,7 +112,7 @@ abstract class DaoBase {
 		{
 			if(Configuracion::getDbDSN($dataSource)!='')
 				self::$dbConections[$dataSource]->NConnect(Configuracion::getDbDSN($dataSource), Configuracion::getDbUser($dataSource), Configuracion::getDbPassword($dataSource));
-			elseif(Configuracion::getDBMS($dataSource)=='mysqli') //mysqli no conecta con servidor:puerto
+			elseif(is_a(self::$dbConections[$dataSource],'ADODB_mysqli')) //mysqli (en PHP 8 tambien dbms="mysql") no conecta con servidor:puerto
 			{
 				if(($port = Configuracion::getDbPort($dataSource) ) != '')
 					self::$dbConections[$dataSource]->port = $port;

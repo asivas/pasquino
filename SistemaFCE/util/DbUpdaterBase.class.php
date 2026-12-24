@@ -36,7 +36,7 @@ class DbUpdaterBase {
 		$db->SetFetchMode(ADODB_FETCH_ASSOC);
 		if(Configuracion::getDbDSN($dataSource)!='')
 			$db->NConnect(Configuracion::getDbDSN($dataSource), Configuracion::getDbUser($dataSource), Configuracion::getDbPassword($dataSource));
-		elseif(Configuracion::getDBMS($dataSource)=='mysqli') //mysqli no conecta con servidor:puerto
+		elseif(is_a($db,'ADODB_mysqli')) //mysqli (en PHP 8 tambien dbms="mysql") no conecta con servidor:puerto
 		{
 			if(($port = Configuracion::getDbPort($dataSource) ) != '')
 				$db->port = $port;

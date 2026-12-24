@@ -1,4 +1,4 @@
--- $CVSHeader: pasquino/datos/adodb/session/adodb-sessions.mysql.sql,v 1.3 2015-03-04 13:42:11 vidaguren Exp $
+-- $CVSHeader$
 
 CREATE DATABASE /*! IF NOT EXISTS */ adodb_sessions;
 
