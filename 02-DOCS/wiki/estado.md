@@ -20,7 +20,10 @@ Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `
 
 - [x] LiClinica completa en 8.3: [funciona, con cambios en su código](liclinica-php8.md). El comparador suma 7 casos: 191 en total,
   153 iguales y 38 declaradas, en 8.3 y 8.4.
-- [ ] Que LiClinica adopte esos cambios y la imagen nueva.
+- [x] LiClinica: circuitos en un navegador e integraciones con servicios simulados, iguales a 5.6. Sus cambios están en revisión
+  (merge request !210 de su repositorio, en borrador).
+- [ ] Subir esta rama y publicar la imagen `asivas/pasquino:3.0`: la de LiClinica se construye sobre ella.
+- [ ] Que LiClinica adopte esos cambios y la imagen nueva, después de probar con los sistemas reales.
 
 Las etapas 1 y 2 están [verificadas](sdd/verifications/pasquino-3-php8-2026-12-24.md). **Todavía no es para producción:** falta probar
 cada aplicación sobre esta versión y resolver la [cola de decisiones](cola-de-decisiones.md).

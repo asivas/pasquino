@@ -1,7 +1,7 @@
 # LiClinica completa sobre Pasquino 3
 
 Probada el 2026-12-24 con una copia del código y datos inventados: 5.6 con `devel` contra PHP 8.3 con esta rama, el mismo
-pedido a los dos lados. El repositorio de LiClinica no se tocó.
+pedido a los dos lados. Los cambios quedaron en la rama `feat/pasquino-3-php8` de LiClinica.
 
 **Funciona en 8.3, pero necesita cambios en su código** (101 archivos, casi todos de una línea). Sin ellos no abre ninguna pantalla.
 
@@ -19,6 +19,9 @@ pedido a los dos lados. El repositorio de LiClinica no se tocó.
   curl. Cinco pedidos fallan solo en 8 por datos inválidos: un texto donde va un arreglo y claves JWT cortas.
 - Informes, factura con QR, Word y RTF: se compararon a la vista o por su texto. Las planillas, celda por celda.
 
+Después se probaron en un navegador los circuitos de turnos, estudios, informes, cobros y planillas, y las integraciones con
+servicios simulados: sin diferencias, salvo las claves JWT cortas.
+
 ## Cambios que necesita una aplicación
 
 1. **Firmas:** un método que redefine a otro tiene que aceptar lo mismo (113 casos). En PHP 8 la clase no carga.
@@ -32,4 +35,4 @@ El framework absorbió lo que podía: `parent::Clase()` con el nombre viejo, ses
 
 ## Sin probar
 
-AFIP, PACS, mails e impresora reales; otros usuarios y permisos; el JavaScript en un navegador; `LiDbUpdater`; PHP 8.4; carga.
+PACS, impresoras y celulares reales; emitir en AFIP; mails; otros usuarios y permisos; la cámara; `LiDbUpdater`; PHP 8.4; carga.
