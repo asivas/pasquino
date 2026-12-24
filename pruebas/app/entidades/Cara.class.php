@@ -1,0 +1,1 @@
+<?php require_once "Cosa.class.php"; class Cara extends Cosa { protected $marca; protected $cuotas; function getMarca(){return $this->marca;} function setMarca($v){$this->marca=$v;} function getCuotas(){return $this->cuotas;} function setCuotas($v){$this->cuotas=$v;} }

@@ -188,6 +188,14 @@ abstract class BaseAdminMod extends BaseMod {
 			$this->sendValidateErrorMsg();
 	}
 
+	/**
+	 * Clase de un objeto. Sin objeto (id inexistente, lista vacia) devuelve BaseAdminMod, lo mismo que
+	 * daba get_class(null) en PHP 5.6 y que en PHP 8 corta.
+	 */
+	private function claseDe($obj) {
+		return is_object($obj) ? get_class($obj) : __CLASS__;
+	}
+
 	/* (non-PHPdoc)
 	 * @see BaseMod::baja()
 	 */
@@ -195,10 +203,10 @@ abstract class BaseAdminMod extends BaseMod {
 		$id = $this->getItemId($req);
 
 		$aObj = $this->mainDao->findById($id);
-		if(method_exists($aObj, "toString") && $aObj->toString()!='')
+		if(is_object($aObj) && method_exists($aObj, "toString") && $aObj->toString()!='')
 			$strInfo =  $aObj->toString();
 		else
-			$strInfo = "el elemento de tipo ".get_class($aObj);
+			$strInfo = "el elemento de tipo ".$this->claseDe($aObj);
 
 		if ($this->mainDao->deletePorId($id)){
 			$this->log($aObj,'ELIMINO');
@@ -240,7 +248,7 @@ abstract class BaseAdminMod extends BaseMod {
 			$this->descargarListaExcel($aObjs, $req);
 
 		$nombreClase="";
-		if(count($aObjs)>0)
+		if($aObjs !== null && count($aObjs)>0)
 		{
 			$aObj = current($aObjs);
 			$nombreClase = get_class($aObj);
@@ -427,9 +435,9 @@ abstract class BaseAdminMod extends BaseMod {
 			$xlsrow++;
 		}
 
-		$objPHPExcel->getProperties()->setTitle("Lista ".get_class($ent));
+		$objPHPExcel->getProperties()->setTitle("Lista ".$this->claseDe($ent));
 
-		$objPHPExcel->getActiveSheet()->setTitle("Lista ".get_class($ent));
+		$objPHPExcel->getActiveSheet()->setTitle("Lista ".$this->claseDe($ent));
 
 		return $objPHPExcel;
 	}

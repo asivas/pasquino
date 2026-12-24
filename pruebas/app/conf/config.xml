@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <sistema nombre="prueba" version="1" version-pasquino="3">
 <date-formats><date-format>%d/%m/%Y</date-format></date-formats>
-<mappings path="conf/mappings"><mapping archivo="Cosa.xml" clase="Cosa"/></mappings>
+<mappings path="conf/mappings"><mapping archivo="Cosa.xml" clase="Cosa"/><mapping archivo="Cara.xml" clase="Cara"/></mappings>
 <data-sources default="d"><data-source name="d" dbms="mysqli" host="base" db-name="BASE" username="root" password="prueba"/></data-sources>
 <modulos path="mod" default="x"></modulos>
 </sistema>

@@ -202,6 +202,9 @@ class RESTMod {
 	 */
 	protected function getVars($recurso,$mappingClase=null)
 	{
+		//un id que no existe llega como null: method_exists(null) corta en PHP 8
+		if(!is_object($recurso))
+			return array();
 		if($mappingClase==null)
 			$mappingClase =  Configuracion::getMappingClase($this->getNombreRecurso());
 		$vars = array();
@@ -307,6 +310,15 @@ class RESTMod {
 	}
 	
 	/**
+	 * json_decode de los datos del request. ejecutar() ya los decodificó: con un objeto o un arreglo
+	 * PHP 5.6 devolvía null con un aviso y PHP 8 corta. Se mantiene el null.
+	 */
+	private function decodificar($datos)
+	{
+		return (is_object($datos) || is_array($datos)) ? null : json_decode((string)$datos);
+	}
+
+	/**
 	 * 
 	 * Crea un nuevo recurso
 	 * @param array $datos datos decodificados de lo enviado via jquery por post
@@ -327,7 +339,7 @@ class RESTMod {
             $nombreRec = ucfirst($this->getNombreRecurso());
             $nombreDao = "Dao" . $nombreRec;
             $dao = new $nombreDao();
-            $arregloDatos = json_decode($datos);
+            $arregloDatos = $this->decodificar($datos);
             $entidad = $dao->crearDesdeArreglo($arregloDatos);
             $result = $dao->save($entidad);
         }
@@ -396,7 +408,7 @@ class RESTMod {
         }
 		else
         {
-            $arregloDatos = json_decode($datos);
+            $arregloDatos = $this->decodificar($datos);
             $entidad = $dao->crearDesdeArreglo($arregloDatos);
             $idRecurso = $this->getIdRecursoSolicitado();
 

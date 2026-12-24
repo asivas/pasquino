@@ -52,7 +52,7 @@ class mysqlQueryBuilder{
 
     function rmvOrder($order)
     {
-        if($key = array_search($order,$this->orders))
+        if($key = array_search($order,(array)$this->orders))
             unset($this->orders[$key]);
     }
 

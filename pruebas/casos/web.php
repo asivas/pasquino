@@ -13,5 +13,7 @@ $c = array(
         array('POST ?mod=cosa', array('accion' => 'alta', 'nombre' => '', 'cantidad' => 'x')), array('GET ?mod=cosa&accion=modif&id=36'), array('POST ?mod=cosa', array('accion' => 'modif', 'id' => '36', 'nombre' => 'Otro', 'cantidad' => '', 'precio' => '0', 'idTipo' => '')),
         array('GET ?mod=cosa&accion=modif&id=36'), array('GET ?mod=cosa&accion=baja&id=1'), array('GET ?mod=cosa&accion=modif&id=999'))), 'SELECT * FROM cosa WHERE id<4 OR id>34'),
     'excel' => array(array_merge($ana, array(array('GET ?mod=cosa&display=xls'), array('GET ?mod=cosa&display=xls&count=2&title=Lista&sort=precio&sortSentido=DESC')))),
+    'borrar' => array(array_merge($ana, array(array('GET ?mod=cosa&accion=baja&id=2'), array('POST ?mod=cosa', array('accion' => 'baja', 'id' => '1')), array('POST ?mod=cosa', array('accion' => 'baja', 'id' => '999')), array('POST ?mod=cosa', array('accion' => 'baja')))), 'SELECT * FROM cosa WHERE id<4'),
+    'excel-vacio' => array(array_merge($ana, array(array('GET ?mod=cosa&display=xls&filtroNombre=nada')))),
 );
 $r = array(); foreach ($c as $k => $v) $r["web-$k"] = function () use ($v) { $o = navegar($v[0], isset($v[1]) ? $v[1] : null); return isset($v[2]) ? $v[2]($o) : $o; }; return $r;
