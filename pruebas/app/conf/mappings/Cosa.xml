@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<mapping path="entidades"><clase nombre="Cosa" tabla="cosa" orden="id"><id nombre="id" columna="id"/>
+<propiedad nombre="nombre" columna="nombre"/><propiedad nombre="cantidad" columna="cantidad"/><propiedad nombre="precio" columna="precio"/><propiedad nombre="nota" columna="nota"/></clase></mapping>

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Corre los mismos casos en PHP 5.6 (origin/devel) y en PHP 8 (esta copia de trabajo) y compara.
+#   pruebas/comparar [8.3|8.4] [filtro]     sale con 0 solo si no hay diferencias sin declarar
+# Los resultados quedan en pruebas/.tmp/, que se reescribe en cada corrida.
+# FRAMEWORK=<dir> prueba otra copia del framework; SALIDA=<dir> usa otra carpeta de trabajo.
+set -eu
+V=${1:-8.3}; FILTRO=${2:-}; AQUI=$(cd "$(dirname "$0")" && pwd); RAIZ=$(dirname "$AQUI")
+T=${SALIDA:-$AQUI/.tmp}; DEVEL=$T/devel-$(git -C "$RAIZ" rev-parse --short origin/devel); ID=pq3cmp-$$
+mkdir -p "$T/56-$V" "$T/$V"
+[ -d "$DEVEL" ] || { mkdir "$DEVEL"; git -C "$RAIZ" archive origin/devel | tar x -C "$DEVEL"; }
+trap 'docker rm -f $ID-db >/dev/null 2>&1 || true; docker network rm $ID >/dev/null 2>&1 || true' EXIT
+docker network create "$ID" >/dev/null
+docker run -d --name $ID-db --network "$ID" --network-alias base --tmpfs /var/lib/mysql \
+  -e MYSQL_ROOT_PASSWORD=prueba -e MYSQL_DATABASE=pq3 mysql:5.7.44 >/dev/null
+for _ in $(seq 60); do docker exec $ID-db mysql -h127.0.0.1 -uroot -pprueba pq3 -e 'select 1' >/dev/null 2>&1 && break; sleep 1; done
+docker exec $ID-db mysql -uroot -pprueba -e 'CREATE DATABASE pq3_56; CREATE DATABASE pq3_8' 2>/dev/null
+lado() { # imagen, framework, carpeta de salida, base
+  docker run --rm -u "$(id -u)" --network "$ID" -e FILTRO="$FILTRO" -e BASE="$4" -e HOME=/tmp -v "$AQUI:/pruebas:ro" -v "$AQUI/app:/app:ro" \
+    -v "$2:/var/pasquino:ro" -v "$T/$3:/salida" --entrypoint bash "$1" /pruebas/correr.sh
+}
+lado asivas/liclinica:deMartino-2.1 "$DEVEL" "56-$V" pq3_56 & A=$!
+lado "pasquino3-local:$V" "${FRAMEWORK:-$RAIZ}" "$V" pq3_8 & B=$!
+wait $A; wait $B
+docker run --rm --network none -v "$AQUI:/pruebas:ro" -v "$T:/t:ro" --entrypoint php "pasquino3-local:$V" /pruebas/comparador.php "/t/56-$V" "/t/$V" "$FILTRO"
