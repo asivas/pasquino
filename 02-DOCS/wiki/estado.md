@@ -25,7 +25,9 @@ Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `
 - [x] Primer error visto en staging (2026-12-28): buscar un paciente solo por DNI no terminaba nunca. `BaseMod::resaltar()` buscaba
   palabras vacías y en PHP 8 `stripos()` siempre las encuentra. También colgaba todo listado filtrado con un espacio de más.
   La prueba `web-ordenar-mal` tenía anotado el cuelgue como resultado correcto. Comparador: 192 casos, 154 iguales y 38 declaradas.
-- [ ] Subir esta rama y publicar la imagen `asivas/pasquino:3.0`: la de LiClinica se construye sobre ella.
+- [x] Publicación de la imagen: se construye en este repositorio y GitHub la publica en el registro de GitLab de LiClinica
+  (`lucasincclinica/pasquino:3.0`). LiClinica solo la descarga y monta su código encima. Ver [`docker/README.md`](../../docker/README.md).
+- [ ] Cargar el deploy token en los secretos de GitHub y ver la primera publicación: el workflow todavía no corrió.
 - [ ] Que LiClinica adopte esos cambios y la imagen nueva, después de probar con los sistemas reales.
 
 Las etapas 1 y 2 están [verificadas](sdd/verifications/pasquino-3-php8-2026-12-24.md). **Todavía no es para producción:** falta probar
