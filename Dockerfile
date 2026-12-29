@@ -8,6 +8,7 @@
 #   docker build --build-arg PHP_VERSION=8.4 -t asivas/pasquino:3.0-php8.4 .
 
 ARG PHP_VERSION=8.3
+ARG APACHE_PORT=80
 
 FROM composer:2 AS composer
 
@@ -105,6 +106,6 @@ WORKDIR ${APP_DIR}
 
 # Corre sin root (compatible con runAsNonRoot en k8s)
 USER www-data
-EXPOSE 8080
+EXPOSE 80
 
 CMD ["apache2-foreground"]
