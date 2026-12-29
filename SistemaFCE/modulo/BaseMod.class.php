@@ -1164,6 +1164,9 @@ class BaseMod implements PropertiesManager {
 			$filtros = explode(" ",$filtro);
 			foreach($filtros as $f)
 			{
+				// en PHP 8 stripos() encuentra el texto vacío en cualquier posición y el while no termina
+				if($f==='')
+					continue;
 				$offset=0;
 				$lengthf = strlen($f);
 				$lengthStr = strlen($str);

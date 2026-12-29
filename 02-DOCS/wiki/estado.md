@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado 2026-12-24.
+Actualizado 2026-12-28.
 
 - [x] Etapa 0: rama, reglas, herramienta local, imagen construida en 8.3 y 8.4, primera comparación.
 - [x] Etapa 1: comparador en `pruebas/`, con 184 casos: criterios, `DaoBase`, `RESTMod`, login, formularios, Smarty,
@@ -22,6 +22,9 @@ Sin cubrir: econtrol, PAD y horarios (no se leyeron), las entidades con varias `
   153 iguales y 38 declaradas, en 8.3 y 8.4.
 - [x] LiClinica: circuitos en un navegador e integraciones con servicios simulados, iguales a 5.6. Sus cambios están en revisión
   (merge request !210 de su repositorio, en borrador).
+- [x] Primer error visto en staging (2026-12-28): buscar un paciente solo por DNI no terminaba nunca. `BaseMod::resaltar()` buscaba
+  palabras vacías y en PHP 8 `stripos()` siempre las encuentra. También colgaba todo listado filtrado con un espacio de más.
+  La prueba `web-ordenar-mal` tenía anotado el cuelgue como resultado correcto. Comparador: 192 casos, 154 iguales y 38 declaradas.
 - [ ] Subir esta rama y publicar la imagen `asivas/pasquino:3.0`: la de LiClinica se construye sobre ella.
 - [ ] Que LiClinica adopte esos cambios y la imagen nueva, después de probar con los sistemas reales.
 

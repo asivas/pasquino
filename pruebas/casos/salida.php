@@ -12,5 +12,7 @@ return array(
     'xajax'=>function(){require_once 'visual/xajax/xajax_core/xajax.inc.php';$x=new xajax('/x');$r=new xajaxResponse();$r->assign('a','innerHTML','ñ <b>');return $r->getOutput();},
     'log-pear'=>function(){require_once 'Log.php';$l=Log::singleton('file','/tmp/l.log','t');$l->log('hola');return strpos(file_get_contents('/tmp/l.log'),'hola')>0;},
     'log-texto'=>function(){require_once 'datos/logger/textfileLogger.class.php';$l=new textfileLogger('/tmp/t.log','m');$l->log('hola',1);File::closeAll();return trim(file_get_contents('/tmp/t.log'));},
+    // un filtro con espacios de más deja palabras vacías: en PHP 8 stripos() las "encuentra" y el bucle no terminaba
+    'resaltar'=>function(){set_time_limit(5);require_once 'SistemaFCE/modulo/BaseMod.class.php';$o=array();foreach(array('ana','ana perez 1234','  1234','ana  ',' ',"ana  perez",'',null,'0','xx') as $f)$o[]=array($f,BaseMod::resaltar('Perez, Ana (12345670)',$f),BaseMod::resaltar('Perez, Ana (12345670)',$f,'marca'));$o[]=BaseMod::resaltar('','a b');return $o;},
     'log-adodb'=>function(){require_once 'Log/adodb.php';return 'cargado';},
 );
