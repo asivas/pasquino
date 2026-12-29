@@ -6,6 +6,8 @@
 .project
 Dockerfile
 docker/README.md
+docker/probar.sh
+.github
 .claude
 .rsc
 .rsc.json

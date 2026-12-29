@@ -36,8 +36,9 @@ ENV TZ=America/Argentina/Buenos_Aires \
 # (mcrypt y xmlrpc no existen en PHP 8; mysql_* tampoco, se usa mysqli/pdo_mysql)
 RUN set -eux; \
     apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        git unzip locales tzdata \
+        cups-client git unzip locales tzdata \
         libfreetype6-dev libjpeg62-turbo-dev libpng-dev libwebp-dev \
         libicu-dev libzip-dev libtidy-dev libxml2-dev; \
     sed -i -e 's/^# *\(es_AR.UTF-8\)/\1/' -e 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen; \
@@ -94,7 +95,7 @@ RUN set -eux; \
         > /etc/apache2/conf-available/pasquino.conf; \
     a2enconf pasquino; \
     echo 'ServerName localhost' > /etc/apache2/conf-available/servername.conf; a2enconf servername; \
-    a2enmod rewrite headers; \
+    a2enmod rewrite headers proxy proxy_http; \
     sed -i -e 's/^ServerTokens .*/ServerTokens Prod/' -e 's/^ServerSignature .*/ServerSignature Off/' \
         /etc/apache2/conf-available/security.conf; \
     mkdir -p ${APP_DIR}/public; \

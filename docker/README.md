@@ -14,6 +14,8 @@ Reemplaza a `asivas/pasquino:2.1-*` (Ubuntu + PHP 5.6 + supervisor + git clone e
   (`mcrypt`, `xmlrpc` y `mysql_*` ya no existen en PHP 8.)
 - Aliases de Apache de los recursos de pasquino (`/js/jquery`, `/bootstrap`, `/ckeditor`, `/sistemafce`, ...)
   generados desde `.alias_apache.conf`.
+- `lp` para imprimir (el servidor se indica con `CUPS_SERVER`) y los módulos `proxy` y `proxy_http` de Apache, sin ninguna ruta
+  configurada: cada app monta la suya en `/etc/apache2/conf-enabled/`.
 - `composer` disponible para que cada app instale sus dependencias en build.
 - Zona horaria `America/Argentina/Buenos_Aires` y locale `es_AR.UTF-8`.
 - Hardening de PHP de la imagen 2.1 (`docker/php/99-hardening.ini`).
@@ -48,7 +50,16 @@ Reemplaza a `asivas/pasquino:2.1-*` (Ubuntu + PHP 5.6 + supervisor + git clone e
 
 ```sh
 docker build -t asivas/pasquino:3.0 .
+docker/probar.sh asivas/pasquino:3.0
 ```
+
+## Publicar
+
+`.github/workflows/imagen.yml` la construye, la prueba y la publica con cada push a `main` o `feat/pasquino-3-php8`, en
+`registry.gitlab.com/asivas/clients/demartino/lucasincclinica/pasquino`, con dos etiquetas: `3.0` y `3.0-<commit>`.
+
+Usa un *deploy token* del proyecto `lucasincClinica` de GitLab, con `read_registry` y `write_registry`, guardado en los secretos
+`GITLAB_REGISTRY_USER` y `GITLAB_REGISTRY_TOKEN` de este repositorio.
 
 ## Usarla en una app
 
