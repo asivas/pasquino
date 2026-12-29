@@ -3,6 +3,9 @@ require_once 'Ge.class.php';
 
 class GeProperty extends Ge{
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::GeProperty() */
+    function GeProperty(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad1,$nombrePropiedad2) {
         parent::__construct($nombrePropiedad1,$nombrePropiedad2);
     }

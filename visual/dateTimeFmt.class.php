@@ -20,6 +20,9 @@
 */
 class dateTimeFmt {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::dateTimeFmt() */
+    function dateTimeFmt(...$args) { self::__construct(...$args); }
+
     function __construct() {
     }
     

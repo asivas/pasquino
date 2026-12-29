@@ -15,6 +15,9 @@ class Criterio{
     static function getAND($expresion1,$expresion2){ return new Conjuncion($expresion1,$expresion2); }
     static function getOR($expresion1,$expresion2){ return new Disjuncion($expresion1,$expresion2); }
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Criterio() */
+    function Criterio(...$args) { self::__construct(...$args); }
+
     function __construct() {
         $this->_expresiones = array();
     }

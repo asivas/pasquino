@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<sistema nombre="mini" version="1.2" version-pasquino="3" dbUpdater-class="MiUpdater" properties-manager-class="MisPropiedades">
+<date-formats><date-format>%d/%m/%Y</date-format><datetime-format>%d/%m/%Y %H:%M</datetime-format><time-format>%H:%M</time-format></date-formats>
+<auths><auth class="MiAuth"/></auths>
+<mappings path="conf/mappings"><mapping archivo="Cosa.xml" clase="Cosa"/><mapping archivo="Tipo.xml" clase="Tipo"/><mapping archivo="Usuario.xml" clase="Usuario"/></mappings>
+<data-sources default="d"><data-source name="d" dbms="mysqli" host="base" db-name="BASE" username="root" password="prueba"/></data-sources>
+<templates path="skins" default="base"><template nombre="base" dir="base"/></templates>
+<modulos path="modulos" default="Cosa">
+ <modulo nombre="Cosa"><archivos><coreDir><archivoPrincipal nombre="CosaMod.class.php"/></coreDir></archivos>
+  <acciones default="listar"><accion nombre="listar"/><accion nombre="alta"><permisos><permiso>editar</permiso></permisos></accion><accion nombre="modif"><permisos><permiso>editar</permiso></permisos></accion><accion nombre="baja"><permisos><permiso>editar</permiso><permiso>borrar</permiso></permisos></accion><accion nombre="info"><permisos><permiso>publico</permiso></permisos></accion></acciones>
+  <menuPrincipal name="cosas" tag="Cosas" accion="listar" icon="i-c"><menuItem name="nueva" tag="Nueva" accion="alta"/><menuItem name="borrar" tag="Borrar" accion="baja"/><menuItem name="ayuda" tag="Ayuda" accion="info" url="/ayuda"/></menuPrincipal></modulo>
+</modulos>
+</sistema>

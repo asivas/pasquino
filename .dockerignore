@@ -6,3 +6,13 @@
 .project
 Dockerfile
 docker/README.md
+docker/probar.sh
+.github
+.claude
+.rsc
+.rsc.json
+.worktrees
+01-TOOLS
+02-DOCS
+CLAUDE.md
+pruebas

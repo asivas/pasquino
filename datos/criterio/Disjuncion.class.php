@@ -3,6 +3,9 @@ require_once('datos/criterio/Criterio.class.php');
 
 class Disjuncion extends Criterio {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Disjuncion() */
+    function Disjuncion(...$args) { self::__construct(...$args); }
+
     function __construct($expresion1=null,$expresion2=null) 
     {
         parent::__construct();

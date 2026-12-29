@@ -468,6 +468,11 @@ class Helpers
      */
     public static function record_warnings($errno, $errstr, $errfile, $errline)
     {
+        // PHP 8: un aviso de función en desuso no tiene que cortar el PDF
+        if ($errno & (E_DEPRECATED | E_USER_DEPRECATED)) {
+            return;
+        }
+
         // Not a warning or notice
         if (!($errno & (E_WARNING | E_NOTICE | E_USER_NOTICE | E_USER_WARNING))) {
             throw new Exception($errstr . " $errno");

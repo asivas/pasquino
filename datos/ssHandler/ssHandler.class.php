@@ -59,6 +59,9 @@
          */
         var $auth;
 		
+		/** Nombre viejo del constructor, para las clases que llaman a parent::ssHandler() */
+		function ssHandler(...$args) { self::__construct(...$args); }
+
 		/**
 		* constructor de la clase
 		* inicia las variables de clase
@@ -184,7 +187,7 @@
 		function LogOut()
 		{	
             if($this->IsLoged() && isset($this->logobj))
-			    $this->logobj->log(date("Y-m-d H:i")." - {$_SESSION[$this->usr_label]}: Cerró sessión",CH_LOG_NOTICE);
+			    $this->logobj->log(date("Y-m-d H:i")." - {$_SESSION[$this->usr_label]}: Cerró sessión","CH_LOG_NOTICE");
 			
             $_SESSION = array();
 			

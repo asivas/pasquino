@@ -21,7 +21,9 @@ class DHTML_Calendar {
     var $calendar_theme_file;
     var $calendar_options;
 
-    function DHTML_Calendar($calendar_lib_path = 'js/calendar/',
+    /** Alias PHP 4 (agregado por patch-pear-php8.php) */
+    function DHTML_Calendar(...$args) { return self::__construct(...$args); }
+    function __construct($calendar_lib_path = 'js/calendar/',
                             $lang              = 'en',
                             $theme             = 'calendar-win2k-1',
                             $stripped          = true) {

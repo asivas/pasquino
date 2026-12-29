@@ -1,0 +1,37 @@
+# Construye la imagen de Pasquino 3, la prueba y la publica en el registro de GitLab de LiClinica.
+# Secretos (deploy token de ese proyecto, con read_registry y write_registry): GITLAB_REGISTRY_USER y GITLAB_REGISTRY_TOKEN.
+name: imagen
+on:
+  push:
+    branches: [main, feat/pasquino-3-php8]
+    paths-ignore: ['02-DOCS/**', 'pruebas/**', 'CLAUDE.md', 'docker/README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: imagen
+jobs:
+  publicar:
+    # workflow_dispatch acepta cualquier rama: solo estas dos publican
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/pasquino-3-php8'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGEN: registry.gitlab.com/asivas/clients/demartino/lucasincclinica/pasquino
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir
+        run: docker build --pull -t pasquino:prueba .
+      - name: Probar
+        run: docker/probar.sh pasquino:prueba
+      - name: Publicar
+        env:
+          USUARIO: ${{ secrets.GITLAB_REGISTRY_USER }}
+          CLAVE: ${{ secrets.GITLAB_REGISTRY_TOKEN }}
+        run: |
+          [ -n "$USUARIO" ] && [ -n "$CLAVE" ] || { echo "::error::faltan los secretos GITLAB_REGISTRY_USER y GITLAB_REGISTRY_TOKEN"; exit 1; }
+          echo "$CLAVE" | docker login registry.gitlab.com -u "$USUARIO" --password-stdin
+          # la del commit sirve para volver atrás; 3.0 es la que siguen los servidores
+          for t in "3.0-${GITHUB_SHA::8}" 3.0; do docker tag pasquino:prueba "$IMAGEN:$t"; docker push "$IMAGEN:$t"; done

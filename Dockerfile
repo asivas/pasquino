@@ -36,8 +36,9 @@ ENV TZ=America/Argentina/Buenos_Aires \
 # (mcrypt y xmlrpc no existen en PHP 8; mysql_* tampoco, se usa mysqli/pdo_mysql)
 RUN set -eux; \
     apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        git unzip locales tzdata \
+        cups-client git unzip locales tzdata \
         libfreetype6-dev libjpeg62-turbo-dev libpng-dev libwebp-dev \
         libicu-dev libzip-dev libtidy-dev libxml2-dev; \
     sed -i -e 's/^# *\(es_AR.UTF-8\)/\1/' -e 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen; \
@@ -58,7 +59,7 @@ RUN set -eux; \
 RUN set -eux; \
     pear config-set preferred_state beta; \
     pear channel-update pear.php.net; \
-    pear install -a \
+    pear install -o \
         Archive_Tar Console_Getopt Structures_Graph XML_Util XML_Parser \
         HTML_Common HTML_QuickForm \
         Auth Auth_SASL \
@@ -73,7 +74,7 @@ RUN set -eux; \
 COPY docker/php/patch-pear-php8.php /usr/local/bin/patch-pear-php8.php
 RUN set -eux; \
     php /usr/local/bin/patch-pear-php8.php /usr/local/lib/php Auth.php Auth HTML Net XML MDB2.php MDB2 DB.php DB Log.php Log Mail.php Mail File.php File; \
-    for f in $(find /usr/local/lib/php/Auth* /usr/local/lib/php/HTML /usr/local/lib/php/Net /usr/local/lib/php/MDB2* /usr/local/lib/php/Mail* /usr/local/lib/php/Log* -name '*.php' -not -path '*/tests/*' -not -path '*/docs/*'); do \
+    for f in $(find /usr/local/lib/php/Auth* /usr/local/lib/php/HTML /usr/local/lib/php/Net /usr/local/lib/php/MDB2* /usr/local/lib/php/Mail* /usr/local/lib/php/Log* /usr/local/lib/php/File* -name '*.php' -not -path '*/tests/*' -not -path '*/docs/*'); do \
         php -l "$f" >/dev/null; \
     done
 
@@ -94,7 +95,7 @@ RUN set -eux; \
         > /etc/apache2/conf-available/pasquino.conf; \
     a2enconf pasquino; \
     echo 'ServerName localhost' > /etc/apache2/conf-available/servername.conf; a2enconf servername; \
-    a2enmod rewrite headers; \
+    a2enmod rewrite headers proxy proxy_http; \
     sed -i -e 's/^ServerTokens .*/ServerTokens Prod/' -e 's/^ServerSignature .*/ServerSignature Off/' \
         /etc/apache2/conf-available/security.conf; \
     mkdir -p ${APP_DIR}/public; \

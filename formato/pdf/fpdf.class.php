@@ -73,7 +73,9 @@ var $PDFVersion;         // PDF version number
 *                               Public methods                                 *
 *                                                                              *
 *******************************************************************************/
-function FPDF($orientation='P', $unit='mm', $size='A4')
+/** Alias PHP 4 (agregado por patch-pear-php8.php) */
+function FPDF(...$args) { return self::__construct(...$args); }
+function __construct($orientation='P', $unit='mm', $size='A4')
 {
 	// Some checks
 	$this->_dochecks();

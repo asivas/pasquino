@@ -33,6 +33,9 @@ if(!defined('LOG_ERROR'))
 class logger {
     var $_modulo; 
     
+    /** Nombre viejo del constructor, para las clases que llaman a parent::logger() */
+    function logger(...$args) { self::__construct(...$args); }
+
     /**
      * asigna las variables de instancia
      * @param string $modulo determina para que modulo o apliclaci�n se registraran entradas

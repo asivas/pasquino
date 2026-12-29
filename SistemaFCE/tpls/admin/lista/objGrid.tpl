@@ -49,7 +49,7 @@
 {* ANCHO COLUMNAS *}
 <style>
 section .grid ul li {
-	width: {100 / $columnsList|count}% ;
+	width: {if $columnsList}{100 / $columnsList|count}{/if}% ;
 }
 	
 </style>

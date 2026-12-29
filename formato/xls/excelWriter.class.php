@@ -47,6 +47,9 @@
 		* 			On Failure return false	 
 		*/
 		 
+		/** Nombre viejo del constructor, para las clases que llaman a parent::ExcelWriter() */
+		function ExcelWriter(...$args) { self::__construct(...$args); }
+
 		function __construct($file="",$workSheet="econtrol")
 		{
 		    $this->fp=null;

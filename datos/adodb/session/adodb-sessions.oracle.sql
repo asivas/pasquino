@@ -1,4 +1,4 @@
--- $CVSHeader: pasquino/datos/adodb/session/adodb-sessions.oracle.sql,v 1.3 2015-03-04 13:42:11 vidaguren Exp $
+-- $CVSHeader$
 
 DROP TABLE adodb_sessions;
 

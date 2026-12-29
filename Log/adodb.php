@@ -45,7 +45,7 @@ class Log_adodb extends Log
         $this->_id = md5(microtime());
         if($name!='')
         	$this->_tabla = $name;
-        $this->_mask = Log::UPTO($level);
+        $this->_mask = Log::MAX($level);
 
         /* If an options array was provided, use it. */
         if (isset($conf['options']) && is_array($conf['options'])) {
@@ -56,7 +56,7 @@ class Log_adodb extends Log
         	try
         	{
         		$puso = 0;
-	        	if(class_exists(Configuracion))
+	        	if(class_exists('Configuracion'))
         			if(Configuracion::getDbHost() != "")
 	        		{
 	        		   	$this->_options = array();
@@ -77,7 +77,7 @@ class Log_adodb extends Log
 					$this->_options['db_schema'] = DB_SCHEMA;
 	        	}
 	        }
-        	catch(Exeption $e)
+        	catch(Exception $e)
         	{
         		   	$this->_options = array();
 					$this->_options['db_host'] = DB_HOST;
@@ -97,7 +97,7 @@ class Log_adodb extends Log
             $this->_existingConnection = true;
             $this->_opened = true;
         }
-        else $this->_db = $this->open();
+        else $this->open();
 
 
     }
@@ -109,11 +109,11 @@ class Log_adodb extends Log
      * @return boolean   True on success, false on failure.
      * @access public
      */
-    function open()
+    function open(): bool
     {
         if (!$this->_opened)
         {
-		    $tmp_db = ADONewConnection('mysql');
+		    $tmp_db = ADONewConnection('mysqli');
 		    if(!$tmp_db)
 			    $doDie = true;
 		    else
@@ -122,13 +122,13 @@ class Log_adodb extends Log
 
 		        $host = $this->_options['db_host'];
 		        if(!empty($this->_options['db_port']))
-		        	$host .= ":{$this->_options['db_port']}";
+		        	$tmp_db->port = $this->_options['db_port']; // mysqli no conecta con servidor:puerto
 		        $doDie = !$tmp_db->Connect($host,$this->_options['db_user'],$this->_options['db_pass'],$this->_options['db_schema']);
 		    }
 		    if($doDie)
 	        die("Ha ocurrido un error tratando de conectarse con el origen de datos.".__FILE__.' '.__LINE__.' ');
 
-		    return $tmp_db;
+		    $this->_db = $tmp_db;
 
             /* We now consider out connection open. */
             $this->_opened = true;
@@ -145,7 +145,7 @@ class Log_adodb extends Log
      * @return boolean   True on success, false on failure.
      * @access public
      */
-    function close()
+    function close(): bool
     {
         /* If we have a statement object, free it. */
         if (is_object($this->_statement)) {
@@ -156,7 +156,7 @@ class Log_adodb extends Log
         /* If we opened the database connection, disconnect it. */
         if ($this->_opened && !$this->_existingConnection) {
             $this->_opened = false;
-            return $this->_db->Disconnect();
+            return (bool) $this->_db->Close();
         }
 
         return ($this->_opened === false);
@@ -172,7 +172,7 @@ class Log_adodb extends Log
      * @access  public
      * @since   Log 1.8.5
      */
-    function setIdent($ident)
+    function setIdent(string $ident): void
     {
         $this->_ident = substr($ident, 0, $this->_identLimit);
     }
@@ -190,7 +190,7 @@ class Log_adodb extends Log
      * @return boolean  True on success or false on failure.
      * @access public
      */
-    function log($message, $priority = null)
+    function log($message, ?int $priority = null): bool
     {
         /* If the connection isn't open and can't be opened, return failure. */
         if (!$this->_opened && !$this->open()) {
@@ -198,7 +198,7 @@ class Log_adodb extends Log
         }
 
         /* Extract the string representation of the message. */
-        $message = $this->_extractMessage($message);
+        $message = $this->extractMessage($message);
 
         /* Build our set of values for this log entry. */
         $values = array
@@ -218,7 +218,7 @@ class Log_adodb extends Log
 
         $this->_announce(array('priority' => $priority, 'message' => $message));
 */
-        return $resultado;
+        return (bool) $resultado;
     }
 
     /**

@@ -3,6 +3,9 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class Restricciones {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::Restricciones() */
+    function Restricciones(...$args) { self::__construct(...$args); }
+
     function __construct() {
     }
     

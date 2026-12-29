@@ -3,11 +3,18 @@ require_once('datos/criterio/Restriccion.class.php');
 
 class In extends Restriccion {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::In() */
+    function In(...$args) { self::__construct(...$args); }
+
     function __construct($nombrePropiedad,$valores) {
         parent::__construct($nombrePropiedad,$valores);
     }
     
-    private function _getListaIn()
+    /**
+     * Si los valores son un texto se toma como SQL (una subconsulta o una lista ya armada): nunca pasarle ahi datos
+     * de un request. Los de un arreglo siempre se escapan.
+     */
+    private function _getListaIn($escapar=true)
     {
     	$listaIn = "";
     	if(is_string($this->valor))
@@ -18,7 +25,7 @@ class In extends Restriccion {
 	            if(!empty($listaIn)) $listaIn .= ",";
 	            
 	            if(is_string($v))
-	                $v = "'{$v}'"; 
+	                $v = $escapar ? self::literal($v) : "'{$v}'"; 
 	            
 	            $listaIn .= $v; 
 	        }
@@ -34,7 +41,7 @@ class In extends Restriccion {
     
     function toString()
     {
-        $listaIn = $this->_getListaIn();
+        $listaIn = $this->_getListaIn(false);
         return "{$this->propiedad} está en la lista ($listaIn)";
     }
     

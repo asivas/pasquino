@@ -763,7 +763,8 @@ class BaseMod implements PropertiesManager {
      * @return string Cadena de "criterio sentido" de ordenamiento (tipo SQL)
      */
     protected function getOrder($req){
-        if(!empty($req['sort']))
+        // el orden va directo al SQL: solo columnas separadas por coma, con ASC o DESC
+        if(!empty($req['sort']) && preg_match('/^[\w\s.,`]+$/uD',$req['sort']))
         {	
         	if($req['sort']!=$this->_orderListado)
             {
@@ -786,7 +787,7 @@ class BaseMod implements PropertiesManager {
 
         if(isset($req['sortSentido']))
         {
-        	$this->_sentidoOrderListado = $req['sortSentido'];
+        	$this->_sentidoOrderListado = strtoupper(trim($req['sortSentido']))=='DESC' ? 'DESC' : 'ASC';
         }
 
         $_SESSION[get_class($this)]['sort'] = $this->_orderListado;
@@ -1163,6 +1164,9 @@ class BaseMod implements PropertiesManager {
 			$filtros = explode(" ",$filtro);
 			foreach($filtros as $f)
 			{
+				// en PHP 8 stripos() encuentra el texto vacío en cualquier posición y el while no termina
+				if($f==='')
+					continue;
 				$offset=0;
 				$lengthf = strlen($f);
 				$lengthStr = strlen($str);
@@ -1213,8 +1217,8 @@ class BaseMod implements PropertiesManager {
 			$sv = $this->smarty->_version;
 		else
 		{
-			$tmp = explode(" ",Smarty::SMARTY_VERSION);
-			$sv = $tmp[1];
+			preg_match('/\d.*/',Smarty::SMARTY_VERSION,$tmp); // "Smarty 3.1.4" o "3.1.48"
+			$sv = $tmp[0];
 		}
 		if($sv[0]>2)
 			$this->smarty->display('string:<status msg="{$msg}" status="{$status}" {foreach from=$otros key=k item=valor} {$k}="{$valor}" {/foreach}></status>');

@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<mapping path="entidades"><clase nombre="Cara" tabla="cara" orden="id" extiende="Cosa"><id nombre="id" columna="id"/><propiedad nombre="marca" columna="marca"/><propiedad nombre="cuotas" columna="cuotas"/></clase></mapping>

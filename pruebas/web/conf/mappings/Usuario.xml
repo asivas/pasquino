@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<mapping path="entidades"><clase nombre="Usuario" tabla="usuarios" orden="id"><id nombre="id" columna="id"/><propiedad nombre="nombre" columna="nombre"/><propiedad nombre="apellido" columna="apellido"/><propiedad nombre="permisos" columna="permisos"/></clase></mapping>

@@ -161,7 +161,7 @@ class BaseForm extends HTML_QuickForm {
         if(is_array($listaElementos))
             foreach($listaElementos as $elem)
             {
-                if(method_exists($elem,$getIdFunc) && method_exists($elem,$getNombreFunc))
+                if(is_object($elem) && method_exists($elem,$getIdFunc) && method_exists($elem,$getNombreFunc))
                     $arregloOpciones[$elem->$getIdFunc()] = $elem->$getNombreFunc();
             }
 

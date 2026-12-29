@@ -2,6 +2,9 @@
 
 class DebugFacade {
 
+    /** Nombre viejo del constructor, para las clases que llaman a parent::DebugFacade() */
+    function DebugFacade(...$args) { self::__construct(...$args); }
+
     function __construct() {
     }
     
