@@ -8,7 +8,6 @@
 #   docker build --build-arg PHP_VERSION=8.4 -t asivas/pasquino:3.0-php8.4 .
 
 ARG PHP_VERSION=8.3
-ARG APACHE_PORT=80
 
 FROM composer:2 AS composer
 
@@ -25,7 +24,7 @@ ENV TZ=America/Argentina/Buenos_Aires \
     PASQUINO_DIR=/var/pasquino \
     APP_DIR=/var/www/app \
     APACHE_DOCUMENT_ROOT=/var/www/app/public \
-    APACHE_PORT=8080 \
+    APACHE_PORT=80 \
     PHP_MEMORY_LIMIT=256M \
     PHP_UPLOAD_MAX_FILESIZE=20M \
     PHP_POST_MAX_SIZE=20M \
@@ -88,7 +87,7 @@ COPY docker/php/00-pasquino.ini docker/php/99-hardening.ini $PHP_INI_DIR/conf.d/
 # El framework
 COPY . ${PASQUINO_DIR}
 
-# Apache: vhost apuntando a la app, aliases de recursos de pasquino (js/css), puerto no privilegiado
+# Apache: vhost apuntando a la app, aliases de recursos de pasquino (js/css), puerto APACHE_PORT
 COPY docker/apache/000-default.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/apache/ports.conf /etc/apache2/ports.conf
 RUN set -eux; \
