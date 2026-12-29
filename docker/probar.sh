@@ -14,5 +14,7 @@ foreach (array("mysqli","pdo_mysql","gd","intl","zip","tidy","gettext","bcmath",
 foreach (array("/sistemafce/","/js/jquery/") as $r) { @file_get_contents("http://127.0.0.1$r"); if (strpos($http_response_header[0]," 404")) { echo "no sirve $r\n"; exit(1); } }'
 docker exec $C sh -c 'command -v lp composer >/dev/null' || { echo "FALLA: falta lp o composer"; exit 1; }
 M=$(docker exec $C apache2ctl -M 2>/dev/null); for m in rewrite headers proxy proxy_http; do grep -q " ${m}_module" <<<"$M" || { echo "FALLA: falta el módulo $m"; exit 1; }; done
+docker exec -u root $C git init -q /var/www/app
+docker exec $C git -C /var/www/app rev-parse --git-dir >/dev/null || { echo "FALLA: git no lee un checkout de otro usuario"; exit 1; }
 [ "$(docker exec $C id -u)" != 0 ] || { echo "FALLA: corre como root"; exit 1; }
 echo PASA

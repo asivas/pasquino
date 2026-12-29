@@ -101,6 +101,10 @@ RUN set -eux; \
     mkdir -p ${APP_DIR}/public; \
     chown -R www-data:www-data ${APP_DIR} /var/run/apache2 /var/lock/apache2 /var/log/apache2
 
+# La app puede ser un checkout montado, de otro usuario: sin esto git se niega a leerlo ("dubious ownership")
+# y las apps que muestran su versión con `git describe` no la encuentran
+RUN git config --system --add safe.directory ${APP_DIR}
+
 WORKDIR ${APP_DIR}
 
 # Corre sin root (compatible con runAsNonRoot en k8s)
