@@ -59,6 +59,13 @@ docker/probar.sh asivas/pasquino:3.0
 `.github/workflows/imagen.yml` la construye, la prueba y la publica con cada push a `main` o `feat/pasquino-3-php8`, en
 `registry.gitlab.com/asivas/clients/demartino/lucasincclinica/pasquino`, con dos etiquetas: `3.0` y `3.0-<commit>`.
 
+Para publicar una versión se crea una etiqueta de git `v3.x.y` sobre `main`: sale `pasquino:3.x.y`, una sola vez. Es la que conviene
+usar en el `Dockerfile` de una app, porque no cambia; `3.0` se mueve con cada cambio en `main`.
+
+```bash
+git tag -a v3.0.1 -m "Version 3.0.1" && git push origin v3.0.1
+```
+
 Usa un *deploy token* del proyecto `lucasincClinica` de GitLab, con `read_registry` y `write_registry`, guardado en los secretos
 `GITLAB_REGISTRY_USER` y `GITLAB_REGISTRY_TOKEN` de este repositorio.
 
