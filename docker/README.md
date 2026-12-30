@@ -25,7 +25,7 @@ Reemplaza a `asivas/pasquino:2.1-*` (Ubuntu + PHP 5.6 + supervisor + git clone e
 | 2.1 (PHP 5.6) | 3.0 |
 |---|---|
 | `git clone` del framework y de la app al arrancar | Todo se copia en build; el contenedor es inmutable |
-| supervisor + apache como root en :80 | `apache2-foreground` como `www-data` en :8080 (sirve con `runAsNonRoot`) |
+| supervisor + apache como root en :80 | `apache2-foreground` como `www-data` en :80, configurable con `APACHE_PORT` (sirve con `runAsNonRoot`) |
 | `sed` sobre `php.ini` en `run.sh` | Variables de entorno leídas directo por PHP (`docker/php/00-pasquino.ini`) |
 | logs a archivos | logs de Apache y PHP a stdout/stderr (`kubectl logs`) |
 | clave SSH generada dentro de la imagen | sin claves en la imagen |
@@ -43,6 +43,7 @@ Reemplaza a `asivas/pasquino:2.1-*` (Ubuntu + PHP 5.6 + supervisor + git clone e
 | `PHP_ERROR_REPORTING` | `22519` (= `E_ALL & ~E_DEPRECATED & ~E_STRICT & ~E_NOTICE`) |
 | `TZ` | `America/Argentina/Buenos_Aires` |
 | `APACHE_DOCUMENT_ROOT` | `/var/www/app/public` |
+| `APACHE_PORT` | `80` |
 
 `PHP_ERROR_REPORTING` va como número porque PHP no evalúa expresiones con constantes cuando el valor viene de una variable de entorno.
 
@@ -73,7 +74,8 @@ RUN composer install --no-dev --no-interaction --optimize-autoloader \
 
 Si la app necesita escribir fuera de `/var/www/app/tmp` (sesiones, uploads), montar un volumen ahí en el Deployment.
 
-En el Deployment, exponer el puerto `8080` y, si se quiere, usar:
+En el Deployment, exponer el puerto `80`. Si el entorno no deja abrir puertos menores a 1024 sin root (Apache no arranca y muestra
+`Permission denied`), definir `APACHE_PORT` con uno mayor, por ejemplo `8080`, y exponer ese. Si se quiere, usar:
 
 ```yaml
 securityContext:
