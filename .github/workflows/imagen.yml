@@ -1,19 +1,21 @@
 # Construye la imagen de Pasquino 3, la prueba y la publica en el registro de GitLab de LiClinica.
+# Un cambio en main publica 3.0, que se mueve, y 3.0-<commit>. Una etiqueta v3.x.y publica pasquino:3.x.y, una sola vez.
 # Secretos (deploy token de ese proyecto, con read_registry y write_registry): GITLAB_REGISTRY_USER y GITLAB_REGISTRY_TOKEN.
 name: imagen
 on:
   push:
     branches: [main, feat/pasquino-3-php8]
+    tags: ['v3.*.*']
     paths-ignore: ['02-DOCS/**', 'pruebas/**', 'CLAUDE.md', 'docker/README.md']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: imagen
+  group: imagen-${{ github.ref }}
 jobs:
   publicar:
-    # workflow_dispatch acepta cualquier rama: solo estas dos publican
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/pasquino-3-php8'
+    # workflow_dispatch acepta cualquier rama: solo estas dos y las versiones publican
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/pasquino-3-php8' || startsWith(github.ref, 'refs/tags/v3.')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -22,6 +24,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # para saber si la etiqueta está en main
+      - name: Comprobar la versión
+        if: github.ref_type == 'tag'
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v3\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$GITHUB_REF_NAME no tiene la forma v3.x.y"; exit 1; }
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::$GITHUB_REF_NAME no está en main"; exit 1; }
       - name: Construir
         run: docker build --pull -t pasquino:prueba .
       - name: Probar
@@ -33,5 +41,13 @@ jobs:
         run: |
           [ -n "$USUARIO" ] && [ -n "$CLAVE" ] || { echo "::error::faltan los secretos GITLAB_REGISTRY_USER y GITLAB_REGISTRY_TOKEN"; exit 1; }
           echo "$CLAVE" | docker login registry.gitlab.com -u "$USUARIO" --password-stdin
-          # la del commit sirve para volver atrás; 3.0 es la que siguen los servidores
-          for t in "3.0-${GITHUB_SHA::8}" 3.0; do docker tag pasquino:prueba "$IMAGEN:$t"; docker push "$IMAGEN:$t"; done
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            # una versión no se pisa: si no se puede confirmar que falta, no se publica
+            TAGS=${GITHUB_REF_NAME#v}
+            if r=$(docker manifest inspect "$IMAGEN:$TAGS" 2>&1); then echo "::error::$IMAGEN:$TAGS ya está publicada"; exit 1; fi
+            grep -qiE 'no such manifest|manifest unknown' <<<"$r" || { echo "::error::no se pudo consultar el registro: $r"; exit 1; }
+          else
+            # la del commit sirve para volver atrás; 3.0 se mueve con cada cambio
+            TAGS="3.0-${GITHUB_SHA::8} 3.0"
+          fi
+          for t in $TAGS; do docker tag pasquino:prueba "$IMAGEN:$t"; docker push "$IMAGEN:$t"; done
